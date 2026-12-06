@@ -7,11 +7,18 @@ document.addEventListener("DOMContentLoaded", () => {
   window.scrollTo(0, 0);
 
   if (typeof AOS !== "undefined") {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     AOS.init({
-      duration: 600,
+      duration: 900,
+      easing: "ease-out-cubic",
       once: true,
-      offset: 50,
+      offset: 60,
+      delay: 0,
+      disable: reduceMotion,
     });
+    window.addEventListener("load", () => AOS.refresh());
   }
 
   const iconNodes = document.querySelectorAll("[data-icon]");
@@ -127,23 +134,33 @@ document.addEventListener("DOMContentLoaded", () => {
   let typewriterTimeout = null;
   let isDeleting = false;
   let charIndex = 0;
-  let desktopWord = typewriterTarget
-    ? typewriterTarget.textContent.trim()
-    : "Ingeniero de Sistemas e Informática";
-  let mobileWord = heroHeading?.dataset.mobileText || desktopWord;
+  let desktopWords = [
+    typewriterTarget ? typewriterTarget.textContent.trim() : "Ingeniero de Sistemas e Informática",
+    "Desarrollador de Software",
+    "Desarrollador Web",
+    "Full Stack Developer",
+  ];
+  let mobileWords = [
+    heroHeading?.dataset.mobileText || desktopWords[0],
+    "Desarrollador de Software",
+    "Desarrollador Web",
+  ];
+  let wordIndex = 0;
   const heroTitleMedia = window.matchMedia("(min-width: 640px)");
-  let currentWord = heroTitleMedia.matches ? desktopWord : mobileWord;
+  const getWords = () => (heroTitleMedia.matches ? desktopWords : mobileWords);
 
   function typeStep() {
     if (!typewriterTarget) return;
+    const words = getWords();
+    const currentWord = words[wordIndex % words.length];
 
     if (!isDeleting) {
       charIndex++;
       typewriterTarget.textContent = currentWord.substring(0, charIndex);
 
-      if (charIndex === currentWord.length) {
+      if (charIndex >= currentWord.length) {
         isDeleting = true;
-        typewriterTimeout = setTimeout(typeStep, 3000);
+        typewriterTimeout = setTimeout(typeStep, 2500);
         return;
       }
       typewriterTimeout = setTimeout(typeStep, 75);
@@ -151,8 +168,9 @@ document.addEventListener("DOMContentLoaded", () => {
       charIndex--;
       typewriterTarget.textContent = currentWord.substring(0, charIndex);
 
-      if (charIndex === 0) {
+      if (charIndex <= 0) {
         isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
         typewriterTimeout = setTimeout(typeStep, 600);
         return;
       }
@@ -160,19 +178,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function updateTypewriterText(newText) {
+  function restartTypewriter() {
     if (!typewriterTarget) return;
     clearTimeout(typewriterTimeout);
-    currentWord = newText;
     isDeleting = false;
     charIndex = 0;
+    wordIndex = 0;
     typewriterTarget.textContent = "";
     typewriterTimeout = setTimeout(typeStep, 150);
   }
 
-  heroTitleMedia.addEventListener("change", () => {
-    updateTypewriterText(heroTitleMedia.matches ? desktopWord : mobileWord);
-  });
+  heroTitleMedia.addEventListener("change", restartTypewriter);
 
   if (typewriterTarget) {
     typewriterTarget.textContent = "";
@@ -191,13 +207,18 @@ document.addEventListener("DOMContentLoaded", () => {
           const value = el.dataset.value;
           if (data[section] && data[section][value]) {
             if (section === "hero" && value === "hero-second") {
-              desktopWord = data[section][value];
-              mobileWord =
-                data[section][heroHeading?.dataset.mobileValue] || desktopWord;
-              if (heroHeading) heroHeading.dataset.mobileText = mobileWord;
-              updateTypewriterText(
-                heroTitleMedia.matches ? desktopWord : mobileWord,
-              );
+              desktopWords = [
+                data[section][value],
+                ...(data[section]["hero-variants"] || []),
+              ];
+              mobileWords = [
+                data[section][heroHeading?.dataset.mobileValue] ||
+                  desktopWords[0],
+                ...(data[section]["hero-variants-mobile"] ||
+                  data[section]["hero-variants"] ||
+                  []),
+              ];
+              restartTypewriter();
             } else {
               el.innerHTML = data[section][value];
             }

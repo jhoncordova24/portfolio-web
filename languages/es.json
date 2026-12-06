@@ -14,6 +14,8 @@
         "hero-first": "Hola, soy",
         "hero-second": "Ingeniero de Sistemas e Informática",
         "hero-second-mobile": "Ingeniero de Sistemas",
+        "hero-variants": ["Desarrollador de Software", "Desarrollador Web", "Full Stack Developer"],
+        "hero-variants-mobile": ["Desarrollador de Software", "Desarrollador Web"],
         "hero-third": "Especializado en diseñar, optimizar y desplegar plataformas web robustas con foco en arquitectura ágil, interfaces funcionales y rendimiento.",
         "hero-btn-projects": "Ver Proyectos"
     },
