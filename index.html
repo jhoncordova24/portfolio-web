@@ -4,30 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Jhon Cordova</title>
-    <meta property="og:title" content="Jhon Cordova" />
-    <meta
-      property="og:description"
-      content="Especializado en diseñar, optimizar y desplegar plataformas web robustas con foco en arquitectura ágil, interfaces funcionales y rendimiento."
-    />
+    <title>Jhon Cordova | Ingeniero de Sistemas y Desarrollador Web</title>
+    <meta name="description" content="Portafolio de Jhon Cordova, Ingeniero de Sistemas e Informática. Desarrollo de aplicaciones web escalables con React, Laravel, Astro y Tailwind." />
+    <meta name="author" content="Jhon Cordova" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://jhoncordova.netlify.app/" />
+
+    <meta property="og:title" content="Jhon Cordova | Ingeniero de Sistemas y Desarrollador Web" />
+    <meta property="og:description" content="Portafolio de Jhon Cordova, Ingeniero de Sistemas e Informática. Desarrollo de aplicaciones web escalables con React, Laravel, Astro y Tailwind." />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://jhoncordova.netlify.app/assets/img/og-image.png"
-    />
+    <meta property="og:site_name" content="Jhon Cordova" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://jhoncordova.netlify.app/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="702" />
+    <meta property="og:image:alt" content="Portafolio de Jhon Cordova" />
     <meta property="og:url" content="https://jhoncordova.netlify.app/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jhon Cordova" />
-    <meta
-      name="twitter:description"
-      content="Especializado en diseñar, optimizar y desplegar plataformas web robustas con foco en arquitectura ágil, interfaces funcionales y rendimiento."
-    />
-    <meta
-      name="twitter:image"
-      content="https://jhoncordova.netlify.app/assets/img/og-image.png"
-    />
+    <meta name="twitter:title" content="Jhon Cordova | Ingeniero de Sistemas y Desarrollador Web" />
+    <meta name="twitter:description" content="Portafolio de Jhon Cordova, Ingeniero de Sistemas e Informática. Desarrollo de aplicaciones web escalables con React, Laravel, Astro y Tailwind." />
+    <meta name="twitter:image" content="https://jhoncordova.netlify.app/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Portafolio de Jhon Cordova" />
 
-    <link rel="icon" type="image/png" href="assets/img/logo.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jhon Cordova",
+        "url": "https://jhoncordova.netlify.app/",
+        "image": "https://jhoncordova.netlify.app/assets/img/perfil.png",
+        "jobTitle": "Ingeniero de Sistemas e Informática",
+        "knowsAbout": ["React", "Laravel", "Astro", "Tailwind CSS", "JavaScript", "PHP", "Java", "MySQL", "PostgreSQL"],
+        "sameAs": [
+          "https://github.com/jhoncordova24",
+          "https://www.linkedin.com/in/jhon-paucar-cordova-ba9354296/",
+          "https://www.instagram.com/jhonc.24/"
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,16 +55,10 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css"
-    />
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="assets/styles/tailwind.css" />
     <link rel="stylesheet" href="assets/styles/index.css" />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="tailwind.config.js"></script>
     <script>
       if (
         localStorage.getItem("theme") === "dark" ||
@@ -61,25 +75,13 @@
   <body
     class="relative bg-body text-main font-sans antialiased selection:bg-accent selection:text-accent-contrast transition-colors duration-300"
   >
-    <!-- Fondo decorativo del hero -->
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-bg__glow hero-bg__glow--1"></div>
-      <div class="hero-bg__glow hero-bg__glow--2"></div>
-      <div class="hero-bg__glow hero-bg__glow--3"></div>
-      <div class="hero-bg__glow hero-bg__glow--4"></div>
-      <div class="hero-bg__glow hero-bg__glow--5"></div>
-      <div class="hero-bg__glow hero-bg__glow--6"></div>
-      <div class="hero-bg__glow hero-bg__glow--7"></div>
-      <div class="hero-bg__glow hero-bg__glow--8"></div>
-    </div>
-
     <header
       id="navbar"
-      class="fixed top-0 inset-x-0 z-40 transition-all duration-300 px-4 sm:px-6 pt-4"
+      class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4"
     >
       <div
         id="navbar-container"
-        class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between transition-all duration-300 border border-transparent"
+        class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between transition-[background-color,border-color,box-shadow,border-radius] md:transition-all duration-300 border border-transparent"
       >
         <a href="#me" class="text-base font-semibold tracking-tight text-main">
           Jhon<span class="text-muted">.</span>
@@ -126,7 +128,7 @@
               data-language="es"
               aria-label="Español"
             >
-              <span class="fi fi-es"></span>
+              <svg class="w-5 h-[15px] rounded-[2px]" viewBox="0 0 4 3" aria-hidden="true"><rect width="4" height="3" fill="#c60b1e"/><rect y=".75" width="4" height="1.5" fill="#ffc400"/></svg>
             </button>
             <span class="text-subtle">/</span>
             <button
@@ -134,7 +136,7 @@
               data-language="en"
               aria-label="Inglés"
             >
-              <span class="fi fi-gb"></span>
+              <svg class="w-5 h-[15px] rounded-[2px]" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>
             </button>
           </div>
 
@@ -183,7 +185,7 @@
       <!-- Menú Desplegable Móvil Flotante -->
       <div
         id="mobile-menu"
-        class="hidden md:hidden max-w-sm mx-auto mt-2 p-5 bg-surface/95 backdrop-blur-md rounded-2xl border border-subtle shadow-xl flex flex-col gap-3 text-sm font-medium"
+        class="hidden md:hidden max-w-sm mx-auto mt-2 p-5 bg-surface rounded-2xl border border-subtle shadow-xl flex flex-col gap-3 text-sm font-medium"
       >
         <a
           class="hover:text-main transition-colors"
@@ -239,8 +241,10 @@
                 class="md:hidden relative shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-gradient-to-b from-zinc-900 to-white dark:from-white dark:to-zinc-950 flex items-end justify-center shadow-sm"
               >
                 <img
-                  src="assets/img/perfil.png"
+                  src="assets/img/perfil.webp"
+                  width="240" height="288"
                   alt="Jhon Cordova"
+                  decoding="async"
                   class="w-[82%] h-auto object-contain translate-y-0.5"
                 />
               </div>
@@ -288,7 +292,7 @@
                 rel="noopener noreferrer"
                 class="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-lg border border-subtle hover:border-muted text-main text-xs sm:text-sm font-medium transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <span data-icon="linkedin" class="w-4 h-4 shrink-0"></span>
+                <span class="w-4 h-4 shrink-0"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#linkedin"></use></svg></span>
                 <span>LinkedIn</span>
                 <svg
                   class="w-3.5 h-3.5 shrink-0"
@@ -311,8 +315,10 @@
               class="relative w-56 h-56 rounded-full overflow-hidden bg-gradient-to-b from-zinc-900 to-white dark:from-white dark:to-zinc-950 flex items-end justify-center shadow-sm group"
             >
               <img
-                src="assets/img/perfil.png"
+                src="assets/img/perfil.webp"
+                width="240" height="288"
                 alt="Jhon Cordova"
+                decoding="async"
                 class="w-48 h-auto object-contain translate-y-1"
               />
             </div>
@@ -368,7 +374,7 @@
               <div
                 class="w-9 h-9 rounded-lg bg-badge flex items-center justify-center shrink-0 text-main"
               >
-                <span data-icon="university" class="w-4 h-4"></span>
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#university"></use></svg></span>
               </div>
               <div class="flex flex-col">
                 <span
@@ -395,7 +401,7 @@
               <div
                 class="w-9 h-9 rounded-lg bg-badge flex items-center justify-center shrink-0 text-main"
               >
-                <span data-icon="check" class="w-4 h-4"></span>
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#check"></use></svg></span>
               </div>
               <div class="flex flex-col">
                 <span
@@ -456,6 +462,7 @@
                 src="assets/img/projects/vri-unp.avif"
                 alt="Portal VRI - UNP"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </a>
@@ -481,27 +488,27 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="react" class="w-3 h-3"></span> React
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#react"></use></svg></span> React
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="javascript" class="w-3 h-3"></span> JavaScript
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#javascript"></use></svg></span> JavaScript
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="tailwindcss" class="w-3 h-3"></span> Tailwind
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#tailwindcss"></use></svg></span> Tailwind
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="supabase" class="w-3 h-3"></span> Supabase
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#supabase"></use></svg></span> Supabase
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="postgresql" class="w-3 h-3"></span> PostgreSQL
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#postgresql"></use></svg></span> PostgreSQL
                   </li>
                 </ul>
               </div>
@@ -512,7 +519,7 @@
                 class="shrink-0 p-2 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Visitar Portal VRI"
               >
-                <span data-icon="web" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#web"></use></svg></span>
               </a>
             </div>
           </article>
@@ -529,6 +536,7 @@
                 src="assets/img/projects/gestion-documentaria.avif"
                 alt="Sistema de Gestión Documentaria"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </button>
@@ -554,27 +562,27 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="laravel" class="w-3 h-3"></span> Laravel
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#laravel"></use></svg></span> Laravel
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="javascript" class="w-3 h-3"></span> JavaScript
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#javascript"></use></svg></span> JavaScript
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="html5" class="w-3 h-3"></span> HTML
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#html5"></use></svg></span> HTML
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="css3" class="w-3 h-3"></span> CSS
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#css3"></use></svg></span> CSS
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="mysql" class="w-3 h-3"></span> MySQL
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#mysql"></use></svg></span> MySQL
                   </li>
                 </ul>
               </div>
@@ -584,7 +592,7 @@
                 class="shrink-0 p-2 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Ver capturas"
               >
-                <span data-icon="eye" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#eye"></use></svg></span>
               </button>
             </div>
           </article>
@@ -606,6 +614,7 @@
                 src="assets/img/projects/el-bunker.avif"
                 alt="El Bunker - Licorería"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </a>
@@ -630,12 +639,12 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="astro" class="w-3 h-3"></span> Astro
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#astro"></use></svg></span> Astro
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="tailwindcss" class="w-3 h-3"></span> Tailwind
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#tailwindcss"></use></svg></span> Tailwind
                   </li>
                 </ul>
               </div>
@@ -646,7 +655,7 @@
                 class="shrink-0 p-1.5 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Demo en vivo"
               >
-                <span data-icon="web" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#web"></use></svg></span>
               </a>
             </div>
           </article>
@@ -664,6 +673,7 @@
                 src="assets/img/projects/convertidor-monedas.avif"
                 alt="FX Rate - Conversor de divisas"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </a>
@@ -688,12 +698,12 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="react" class="w-3 h-3"></span> React
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#react"></use></svg></span> React
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="tailwindcss" class="w-3 h-3"></span> Tailwind
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#tailwindcss"></use></svg></span> Tailwind
                   </li>
                 </ul>
               </div>
@@ -704,7 +714,7 @@
                 class="shrink-0 p-1.5 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Demo en vivo"
               >
-                <span data-icon="web" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#web"></use></svg></span>
               </a>
             </div>
           </article>
@@ -719,9 +729,10 @@
               aria-label="Repositorio GitHub"
             >
               <img
-                src="assets/img/projects/colegio-isaac-newton.png"
+                src="assets/img/projects/colegio-isaac-newton.avif"
                 alt="Colegio Isaac Newton"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </a>
@@ -746,27 +757,27 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="java" class="w-3 h-3"></span> Java
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#java"></use></svg></span> Java
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="javascript" class="w-3 h-3"></span> JavaScript
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#javascript"></use></svg></span> JavaScript
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="html5" class="w-3 h-3"></span> HTML
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#html5"></use></svg></span> HTML
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="css3" class="w-3 h-3"></span> CSS
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#css3"></use></svg></span> CSS
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="mysql" class="w-3 h-3"></span> MySQL
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#mysql"></use></svg></span> MySQL
                   </li>
                 </ul>
               </div>
@@ -777,7 +788,7 @@
                 class="shrink-0 p-1.5 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Repositorio GitHub"
               >
-                <span data-icon="github" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#github"></use></svg></span>
               </a>
             </div>
           </article>
@@ -792,9 +803,10 @@
               aria-label="Repositorio GitHub"
             >
               <img
-                src="assets/img/projects/portal-ing-sistemas.png"
+                src="assets/img/projects/portal-ing-sistemas.avif"
                 alt="Portal de Ingeniería de Sistemas"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </a>
@@ -819,27 +831,27 @@
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="java" class="w-3 h-3"></span> Java
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#java"></use></svg></span> Java
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="javascript" class="w-3 h-3"></span> JavaScript
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#javascript"></use></svg></span> JavaScript
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="html5" class="w-3 h-3"></span> HTML
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#html5"></use></svg></span> HTML
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="css3" class="w-3 h-3"></span> CSS
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#css3"></use></svg></span> CSS
                   </li>
                   <li
                     class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-subtle text-[11px] font-medium text-muted bg-surface"
                   >
-                    <span data-icon="mysql" class="w-3 h-3"></span> MySQL
+                    <span class="w-3 h-3"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#mysql"></use></svg></span> MySQL
                   </li>
                 </ul>
               </div>
@@ -850,7 +862,7 @@
                 class="shrink-0 p-1.5 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
                 aria-label="Repositorio GitHub"
               >
-                <span data-icon="github" class="w-4 h-4 block"></span>
+                <span class="w-4 h-4 block"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#github"></use></svg></span>
               </a>
             </div>
           </article>
@@ -891,56 +903,42 @@
             </h3>
             <div class="flex flex-wrap gap-2.5">
               <span
-                data-aos="fade-up"
-                data-aos-delay="250"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="html5" class="w-4 h-4"></span> HTML5
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#html5"></use></svg></span> HTML5
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="300"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="css3" class="w-4 h-4"></span> CSS3
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#css3"></use></svg></span> CSS3
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="350"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="javascript" class="w-4 h-4"></span> JavaScript
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#javascript"></use></svg></span> JavaScript
               </span>
 
               <span
-                data-aos="fade-up"
-                data-aos-delay="450"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="react" class="w-4 h-4"></span> React
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#react"></use></svg></span> React
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="500"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="astro" class="w-4 h-4"></span> Astro
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#astro"></use></svg></span> Astro
               </span>
 
               <span
-                data-aos="fade-up"
-                data-aos-delay="550"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="tailwindcss" class="w-4 h-4"></span> Tailwind
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#tailwindcss"></use></svg></span> Tailwind
                 CSS
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="600"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="bootstrap-5" class="w-4 h-4"></span> Bootstrap
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#bootstrap-5"></use></svg></span> Bootstrap
               </span>
             </div>
           </div>
@@ -955,56 +953,42 @@
             </h3>
             <div class="flex flex-wrap gap-2.5">
               <span
-                data-aos="fade-up"
-                data-aos-delay="250"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="php" class="w-4 h-4"></span> PHP
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#php"></use></svg></span> PHP
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="300"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="java" class="w-4 h-4"></span> Java
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#java"></use></svg></span> Java
               </span>
 
               <span
-                data-aos="fade-up"
-                data-aos-delay="350"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="laravel" class="w-4 h-4"></span> Laravel
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#laravel"></use></svg></span> Laravel
               </span>
 
               <span
-                data-aos="fade-up"
-                data-aos-delay="450"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="mysql" class="w-4 h-4"></span> MySQL
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#mysql"></use></svg></span> MySQL
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="500"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="postgresql" class="w-4 h-4"></span> PostgreSQL
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#postgresql"></use></svg></span> PostgreSQL
               </span>
 
               <span
-                data-aos="fade-up"
-                data-aos-delay="550"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="mongodb" class="w-4 h-4"></span> MongoDB
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#mongodb"></use></svg></span> MongoDB
               </span>
               <span
-                data-aos="fade-up"
-                data-aos-delay="600"
                 class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-subtle text-xs font-medium text-main bg-surface"
               >
-                <span data-icon="supabase" class="w-4 h-4"></span> Supabase
+                <span class="w-4 h-4"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#supabase"></use></svg></span> Supabase
               </span>
             </div>
           </div>
@@ -1068,7 +1052,7 @@
             class="inline-flex items-center gap-2 hover:text-main transition-colors"
             aria-label="GitHub"
           >
-            <span data-icon="github" class="w-4 h-4 shrink-0"></span>
+            <span class="w-4 h-4 shrink-0"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#github"></use></svg></span>
             <span>GitHub</span>
           </a>
 
@@ -1079,7 +1063,7 @@
             class="inline-flex items-center gap-2 hover:text-main transition-colors"
             aria-label="LinkedIn"
           >
-            <span data-icon="linkedin" class="w-4 h-4 shrink-0"></span>
+            <span class="w-4 h-4 shrink-0"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#linkedin"></use></svg></span>
             <span>LinkedIn</span>
           </a>
 
@@ -1090,7 +1074,7 @@
             class="inline-flex items-center gap-2 hover:text-main transition-colors"
             aria-label="Instagram"
           >
-            <span data-icon="instagram" class="w-4 h-4 shrink-0"></span>
+            <span class="w-4 h-4 shrink-0"><svg class="w-full h-full fill-current" aria-hidden="true"><use href="assets/img/icons/sprite.svg#instagram"></use></svg></span>
             <span>Instagram</span>
           </a>
         </div>
@@ -1100,13 +1084,17 @@
     <!-- Modal -->
     <div
       id="proyecto2Modal"
-      class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="proyecto2ModalTitle"
+      class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
     >
       <div
         class="relative w-full max-w-3xl rounded-2xl bg-surface border border-subtle shadow-2xl overflow-hidden"
       >
         <div class="flex items-center justify-between px-6 py-4">
           <h3
+            id="proyecto2ModalTitle"
             class="text-sm font-semibold text-main"
             data-section="modals"
             data-value="modal-proyecto2"
@@ -1116,10 +1104,12 @@
           <button
             type="button"
             data-modal-close
+            aria-label="Cerrar"
             class="p-1.5 text-muted hover:text-main transition-colors"
           >
             <svg
               class="w-5 h-5"
+              aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -1132,7 +1122,11 @@
         </div>
         <div class="p-6 pt-0">
           <div
-            class="relative rounded-xl overflow-hidden aspect-video bg-badge"
+            id="modalCarousel"
+            class="relative rounded-xl overflow-hidden aspect-video bg-badge touch-pan-y"
+            role="group"
+            aria-roledescription="carrusel"
+            aria-label="Capturas del proyecto"
           >
             <div
               id="modalCarouselTrack"
@@ -1140,66 +1134,91 @@
             >
               <img
                 src="assets/img/projects/gestion-documentaria/captura-1.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 1"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-2.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 2"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-3.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 3"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-4.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 4"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-5.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 5"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-6.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 6"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-7.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 7"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-8.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 8"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-9.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 9"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-10.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 10"
               />
               <img
                 src="assets/img/projects/gestion-documentaria/captura-11.avif"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-contain shrink-0"
                 alt="Pantallazo 11"
               />
             </div>
             <button
               id="prevSlide"
+              type="button"
+              aria-label="Captura anterior"
               class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/70 transition-colors"
             >
               <svg
                 class="w-4 h-4"
+                aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1210,10 +1229,13 @@
             </button>
             <button
               id="nextSlide"
+              type="button"
+              aria-label="Captura siguiente"
               class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/70 transition-colors"
             >
               <svg
                 class="w-4 h-4"
+                aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1222,12 +1244,13 @@
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
+            <p id="modalSlideStatus" class="sr-only" aria-live="polite"></p>
           </div>
         </div>
       </div>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
   </body>
 </html>

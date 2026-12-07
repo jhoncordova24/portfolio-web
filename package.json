@@ -1,1 +1,13 @@
-{}
+{
+  "name": "portfolio-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:sprite": "node scripts/build-sprite.js",
+    "build:css": "tailwindcss -i ./assets/styles/tailwind.input.css -o ./assets/styles/tailwind.css --minify",
+    "dev:css": "tailwindcss -i ./assets/styles/tailwind.input.css -o ./assets/styles/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

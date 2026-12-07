@@ -7,10 +7,6 @@
   --accent: #18181b;
   --accent-contrast: #fafafa;
   --badge-bg: #f4f4f5;
-  --hero-glow-1: rgba(24, 24, 27, 0.26);
-  --hero-glow-2: rgba(113, 113, 122, 0.34);
-  --hero-glow-3: rgba(39, 39, 42, 0.18);
-  --hero-grid: rgba(24, 24, 27, 0.05);
 }
 
 html.dark {
@@ -22,10 +18,6 @@ html.dark {
   --accent: #f4f4f5;
   --accent-contrast: #09090b;
   --badge-bg: #18181b;
-  --hero-glow-1: rgba(244, 244, 245, 0.2);
-  --hero-glow-2: rgba(161, 161, 170, 0.22);
-  --hero-glow-3: rgba(212, 212, 216, 0.14);
-  --hero-grid: rgba(244, 244, 245, 0.045);
 }
 
 ::-webkit-scrollbar {
@@ -45,22 +37,21 @@ html.dark {
   background: rgba(161, 161, 170, 0.6);
 }
 
-/* Animación pulse suave para el indicador de disponibilidad */
-@keyframes pulse-suave {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(161, 161, 170, 0.45);
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 0.8;
-    box-shadow: 0 0 0 5px rgba(161, 161, 170, 0);
-  }
-}
-
+/* Indicador de disponibilidad: el halo anima solo transform/opacity (sin repintados) */
 .pulse-dot {
-  animation: pulse-suave 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(161, 161, 170, 0.45);
+  animation: pulse-halo 2.2s ease-out infinite;
+}
+@keyframes pulse-halo {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3.2); opacity: 0; }
 }
 
 /* Cursor para la animación de máquina de escribir */
@@ -81,87 +72,18 @@ html.dark {
   font-weight: 300;
 }
 
-/* Fondo de toda la página: degradados monocromáticos (zinc) repartidos a lo largo
-   del documento + cuadrícula sutil en el hero. Usa variables, así que cambia
-   solo con modo claro/oscuro. */
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-footer {
-  position: relative;
-}
-
-.hero-bg__grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: min(100svh, 960px);
-  background-image:
-    linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%);
-}
-
-.hero-bg__glow {
-  position: absolute;
-  width: min(70vw, 760px);
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  filter: blur(40px);
-  animation: hero-drift 20s ease-in-out infinite alternate;
-}
-
-.hero-bg__glow--1 { top: -4%; left: -15%; background: radial-gradient(circle, var(--hero-glow-1), transparent 65%); }
-.hero-bg__glow--2 { top: 3%; right: -20%; background: radial-gradient(circle, var(--hero-glow-2), transparent 65%); animation-delay: -10s; animation-direction: alternate-reverse; }
-.hero-bg__glow--3 { top: 8%; left: 30%; width: min(55vw, 560px); background: radial-gradient(circle, var(--hero-glow-3), transparent 65%); animation-duration: 26s; animation-delay: -5s; }
-/* Degradados del resto de la página: más suaves que los del hero */
-.hero-bg__glow--4,
-.hero-bg__glow--5,
-.hero-bg__glow--6,
-.hero-bg__glow--7,
-.hero-bg__glow--8 {
-  opacity: 0.5;
-}
-
-.hero-bg__glow--4 { top: 24%; right: -20%; background: radial-gradient(circle, var(--hero-glow-1), transparent 65%); animation-delay: -7s; }
-.hero-bg__glow--5 { top: 40%; left: -20%; background: radial-gradient(circle, var(--hero-glow-2), transparent 65%); animation-delay: -3s; animation-direction: alternate-reverse; }
-.hero-bg__glow--6 { top: 56%; right: -15%; background: radial-gradient(circle, var(--hero-glow-3), transparent 65%); animation-duration: 26s; animation-delay: -12s; }
-.hero-bg__glow--7 { top: 72%; left: -15%; background: radial-gradient(circle, var(--hero-glow-1), transparent 65%); animation-delay: -9s; }
-.hero-bg__glow--8 { bottom: -3%; right: -10%; background: radial-gradient(circle, var(--hero-glow-2), transparent 65%); animation-delay: -4s; animation-direction: alternate-reverse; }
-
-@keyframes hero-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(6%, 8%, 0) scale(1.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg__glow {
-    animation: none;
-  }
-}
-
-
 /* AOS: movimientos más cortos y suaves */
-[data-aos] {
-  will-change: transform, opacity;
-}
 [data-aos="fade-up"] {
   transform: translate3d(0, 32px, 0);
 }
 [data-aos="zoom-in"] {
   transform: scale(0.92);
 }
-[data-aos].aos-animate {
-  will-change: auto;
+
+/* Selector de idioma: resalta el idioma activo */
+[data-language][aria-pressed="false"] {
+  opacity: 0.45;
+}
+[data-language]:hover {
+  opacity: 1;
 }
