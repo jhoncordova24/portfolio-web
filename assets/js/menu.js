@@ -4,8 +4,21 @@ export function initMobileMenu() {
   const menu = document.getElementById("mobile-menu");
   if (!btn || !menu) return;
 
-  btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  btn.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
   menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => menu.classList.add("hidden"));
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  // Se cierra al tocar fuera o con Escape.
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
   });
 }

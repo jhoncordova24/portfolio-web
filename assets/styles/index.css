@@ -85,23 +85,6 @@ html.dark {
   background: rgba(161, 161, 170, 0.6);
 }
 
-/* Indicador de disponibilidad: el halo anima solo transform/opacity (sin repintados) */
-.pulse-dot {
-  position: relative;
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: rgba(161, 161, 170, 0.45);
-  animation: pulse-halo 2.2s ease-out infinite;
-}
-@keyframes pulse-halo {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(3.2); opacity: 0; }
-}
-
 /* Cursor para la animación de máquina de escribir */
 @keyframes cursor-blink {
   0%, 100% {
@@ -134,4 +117,93 @@ html.dark {
 }
 [data-language]:hover {
   opacity: 1;
+}
+
+/* Navbar: cristal esmerilado que aparece con un fundido al hacer scroll.
+   El fondo vive en ::before para animar solo su opacidad (sin mover el layout). */
+#navbar-container,
+#mobile-menu {
+  --glass-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --glass-border: color-mix(in srgb, var(--border-subtle) 80%, transparent);
+}
+
+html.dark #navbar-container,
+html.dark #mobile-menu {
+  --glass-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+#navbar-container {
+  position: relative;
+  z-index: 0;
+}
+
+#navbar-container::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--glass-border);
+  background-color: color-mix(in srgb, var(--bg-surface) 65%, transparent);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#navbar-container.is-scrolled::before {
+  opacity: 1;
+}
+
+/* Solo en escritorio el navbar se compacta; en móvil mantiene su tamaño. */
+@media (min-width: 768px) {
+  #navbar-container {
+    transition:
+      height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #navbar-container.is-scrolled {
+    height: 3rem;
+    max-width: 42rem;
+  }
+}
+
+/* Menú móvil */
+#mobile-menu {
+  border: 1px solid var(--glass-border);
+  background-color: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.25s;
+}
+
+#mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navbar-container,
+  #navbar-container::before,
+  #mobile-menu {
+    transition: none;
+  }
+}
+
+/* Recorta la barra de scroll que salió en algunas capturas; el contenedor tiene overflow-hidden */
+img.crop-scrollbar {
+  width: 101.5%;
+  max-width: none;
 }

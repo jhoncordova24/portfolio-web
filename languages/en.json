@@ -10,13 +10,12 @@
         "dark": "Dark"
     },
     "hero": {
-        "hero-badge": "Available for projects and development",
         "hero-first": "Hi, I am",
         "hero-second": "Systems and Informatics Engineer",
         "hero-second-mobile": "Systems Engineer",
         "hero-variants": ["Software Developer", "Web Developer", "Full Stack Developer"],
         "hero-variants-mobile": ["Software Developer", "Web Developer"],
-        "hero-third": "Specialized in designing, optimizing, and deploying robust web platforms with a focus on agile architecture, functional interfaces, and performance.",
+        "hero-third": "Specialized in designing, optimizing, and deploying robust web platforms with a focus on agile architecture, functional interfaces, and performance. Currently open to new projects.",
         "hero-btn-projects": "View Projects"
     },
     "about": {
