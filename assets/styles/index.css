@@ -175,3 +175,90 @@ img.crop-scrollbar {
   width: 101.5%;
   max-width: none;
 }
+
+/* Modal de capturas: fade del fondo + entrada del panel (sheet en móvil, zoom en desktop) */
+#proyecto2Modal {
+  opacity: 0;
+  backdrop-filter: blur(0);
+  transition:
+    opacity 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+#proyecto2Modal.is-open {
+  opacity: 1;
+  backdrop-filter: blur(6px);
+}
+#proyecto2Modal .modal-panel {
+  transform: translateY(2rem) scale(0.97);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+#proyecto2Modal.is-open .modal-panel {
+  transform: none;
+  opacity: 1;
+}
+
+/* Carrusel: la captura activa entra con un leve zoom/fade */
+#modalCarouselTrack {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#modalCarouselTrack img {
+  opacity: 0.35;
+  transform: scale(0.96);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#modalCarouselTrack img.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Imagen a tamaño real, con alto propio: en móvil el 16:9 dejaba las capturas diminutas */
+#modalCarousel {
+  height: min(70vh, 56vw);
+}
+@media (max-width: 639px) {
+  #proyecto2Modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  #proyecto2Modal .modal-panel {
+    max-width: none;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: 0;
+  }
+  #modalCarousel {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
+    border-radius: 0.5rem;
+  }
+}
+
+.modal-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.3;
+  transition:
+    opacity 0.3s ease,
+    width 0.3s ease;
+}
+.modal-dot.is-active {
+  opacity: 1;
+  width: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #proyecto2Modal,
+  #proyecto2Modal .modal-panel,
+  #modalCarouselTrack,
+  #modalCarouselTrack img,
+  .modal-dot {
+    transition: none;
+  }
+}

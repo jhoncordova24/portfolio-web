@@ -521,7 +521,7 @@
             >
               <img
                 src="assets/img/projects/gestion-documentaria.avif"
-                alt="Sistema de Gestión Documentaria"
+                alt="Sistema de Gestión Administrativa"
                 loading="lazy"
                 decoding="async"
                 class="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -534,16 +534,16 @@
                   data-section="projects"
                   data-value="project2-title"
                 >
-                  Sistema de Gestión Documentaria
+                  Sistema de Gestión Administrativa
                 </h3>
                 <p
                   class="text-xs text-muted leading-relaxed font-light line-clamp-2"
                   data-section="projects"
                   data-value="project2-desc"
                 >
-                  Sistema web de gestión administrativa y académica: registro y
-                  seguimiento de documentos emitidos, agenda institucional y
-                  control exhaustivo de tesis.
+                  Sistema web de gestión administrativa y académica: documentos
+                  emitidos, agenda institucional, control de tesis, presupuestos
+                  del área y control automático de gastos.
                 </p>
                 <ul class="flex flex-wrap gap-1.5 pt-1.5" aria-label="Tecnologías">
                   <li
@@ -1082,7 +1082,7 @@
       class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
     >
       <div
-        class="relative w-full max-w-3xl rounded-2xl bg-surface border border-subtle shadow-2xl overflow-hidden"
+        class="modal-panel relative w-full max-w-5xl rounded-2xl bg-surface border border-subtle shadow-2xl overflow-hidden"
       >
         <div class="flex items-center justify-between px-6 py-4">
           <h3
@@ -1091,7 +1091,7 @@
             data-section="modals"
             data-value="modal-proyecto2"
           >
-            Sistema de Gestión Documentaria
+            Sistema de Gestión Administrativa
           </h3>
           <button
             type="button"
@@ -1112,17 +1112,17 @@
             </svg>
           </button>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 sm:p-6 pt-0 sm:pt-0">
           <div
             id="modalCarousel"
-            class="relative rounded-xl overflow-hidden aspect-video bg-badge touch-pan-y"
+            class="relative rounded-xl overflow-hidden bg-badge touch-pan-y"
             role="group"
             aria-roledescription="carrusel"
             aria-label="Capturas del proyecto"
           >
             <div
               id="modalCarouselTrack"
-              class="flex transition-transform duration-300 ease-out h-full"
+              class="flex h-full"
             >
               <img
                 src="assets/img/projects/gestion-documentaria/captura-1.avif"
@@ -1210,6 +1210,7 @@
             </button>
             <p id="modalSlideStatus" class="sr-only" aria-live="polite"></p>
           </div>
+          <div id="modalDots" class="flex justify-center gap-1.5 mt-4 text-main" aria-hidden="true"></div>
         </div>
       </div>
     </div>

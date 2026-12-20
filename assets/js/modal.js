@@ -13,10 +13,18 @@ export function initModal() {
   const nextSlide = document.getElementById("nextSlide");
   const slideStatus = document.getElementById("modalSlideStatus");
 
+  const dots = document.getElementById("modalDots");
+  if (dots && track) {
+    dots.innerHTML = [...track.children]
+      .map(() => '<span class="modal-dot"></span>')
+      .join("");
+  }
+
   let currentSlide = 0;
   let lastTrigger = null;
 
-  const isOpen = () => !modal.classList.contains("hidden");
+  let hideTimer;
+  const isOpen = () => modal.classList.contains("is-open");
 
   function goToSlide(index) {
     if (!track) return;
@@ -24,11 +32,20 @@ export function initModal() {
     currentSlide = (index + total) % total;
     track.style.transform = `translateX(-${currentSlide * 100}%)`;
     if (slideStatus) slideStatus.textContent = `${currentSlide + 1} / ${total}`;
+    [...track.children].forEach((img, i) =>
+      img.classList.toggle("is-active", i === currentSlide),
+    );
+    dots?.querySelectorAll(".modal-dot").forEach((d, i) =>
+      d.classList.toggle("is-active", i === currentSlide),
+    );
   }
 
   function open(trigger) {
     lastTrigger = trigger || document.activeElement;
+    clearTimeout(hideTimer);
     modal.classList.remove("hidden");
+    modal.offsetWidth; // fuerza reflow para que la transición arranque
+    modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
     goToSlide(0);
     modal.querySelector("[data-modal-close]")?.focus();
@@ -36,8 +53,9 @@ export function initModal() {
 
   function close() {
     if (!isOpen()) return;
-    modal.classList.add("hidden");
+    modal.classList.remove("is-open");
     document.body.style.overflow = "";
+    hideTimer = setTimeout(() => modal.classList.add("hidden"), 300);
     lastTrigger?.focus();
     lastTrigger = null;
   }
