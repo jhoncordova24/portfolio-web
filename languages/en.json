@@ -32,8 +32,8 @@
         "projects-subtitle": "These are some projects I have developed.",
         "vri-title": "Vice-Rectorate of Research",
         "vri-desc": "Official portal of the Vice-Rectorate of Research of the National University of Piura, designed to showcase scientific production and institutional progress.",
-        "project2-title": "Document Management System",
-        "project2-desc": "Web system for administrative and academic management: registration and tracking of issued documents, institutional agenda, and comprehensive thesis control.",
+        "project2-title": "Administrative Management System",
+        "project2-desc": "Web system for administrative and academic management: issued documents, institutional agenda, thesis control, department budgets, and automated expense control.",
         "bunker-title": "El Bunker",
         "bunker-desc": "Liquor store website with a category-based catalog, product pages and WhatsApp ordering.",
         "project4-title": "Isaac Newton School",
@@ -58,7 +58,7 @@
         "footer-copy": "© 2026 · Developed by Jhon Cordova"
     },
     "modals": {
-        "modal-proyecto2": "Document Management System",
+        "modal-proyecto2": "Administrative Management System",
         "modal-proyecto4": "Book and Magazine Manager"
     }
 }

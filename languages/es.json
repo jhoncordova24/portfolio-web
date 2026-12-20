@@ -32,8 +32,8 @@
         "projects-subtitle": "Estos son algunos proyectos que he desarrollado.",
         "vri-title": "Vicerrectorado de Investigación",
         "vri-desc": "Portal oficial del Vicerrectorado de Investigación de la Universidad Nacional de Piura, diseñado para visibilizar la producción científica y el avance institucional.",
-        "project2-title": "Sistema de Gestión Documentaria",
-        "project2-desc": "Sistema web de gestión administrativa y académica: registro y seguimiento de documentos emitidos, agenda institucional y control exhaustivo de tesis.",
+        "project2-title": "Sistema de Gestión Administrativa",
+        "project2-desc": "Sistema web de gestión administrativa y académica: documentos emitidos, agenda institucional, control de tesis, presupuestos del área y control automático de gastos.",
         "bunker-title": "El Bunker",
         "bunker-desc": "Sitio web de licorería con catálogo por categorías, fichas de producto y pedidos por WhatsApp.",
         "project4-title": "Colegio Isaac Newton",
@@ -58,7 +58,7 @@
         "footer-copy": "© 2026 · Desarrollado por Jhon Cordova"
     },
     "modals": {
-        "modal-proyecto2": "Sistema de Gestión Documentaria",
+        "modal-proyecto2": "Sistema de Gestión Administrativa",
         "modal-proyecto4": "Gestor de Libros y Revistas"
     }
 }
