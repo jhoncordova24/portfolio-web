@@ -1,9 +1,9 @@
-// Genera assets/img/icons/sprite.svg a partir de los SVG individuales de assets/img/icons/.
+// Genera public/assets/img/icons/sprite.svg a partir de los SVG individuales de public/assets/img/icons/.
 // Uso: npm run build:sprite
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
-const dir = path.join(__dirname, "..", "assets", "img", "icons");
+const dir = path.join(import.meta.dirname, "..", "public", "assets", "img", "icons");
 const out = path.join(dir, "sprite.svg");
 
 const symbols = fs

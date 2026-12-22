@@ -30,6 +30,10 @@
     "projects": {
         "projects-title": "Proyectos",
         "projects-subtitle": "Estos son algunos proyectos que he desarrollado.",
+        "apsis-title": "APSIS · Estudio de Software",
+        "apsis-desc": "Mi emprendimiento de software: diseñamos y desarrollamos webs, apps y sistemas a medida, pensados para crecer contigo.",
+        "page-prev": "Página anterior",
+        "page-next": "Página siguiente",
         "vri-title": "Vicerrectorado de Investigación",
         "vri-desc": "Portal oficial del Vicerrectorado de Investigación de la Universidad Nacional de Piura, diseñado para visibilizar la producción científica y el avance institucional.",
         "project2-title": "Sistema de Gestión Administrativa",

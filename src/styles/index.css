@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2");
+  src: url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+  src: url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
 }
 
 :root {
@@ -260,5 +260,53 @@ img.crop-scrollbar {
   #modalCarouselTrack img,
   .modal-dot {
     transition: none;
+  }
+}
+
+/* Paginación de proyectos */
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.page-btn:hover {
+  color: var(--text-main);
+  background: var(--badge-bg);
+}
+.page-btn[aria-current="page"] {
+  color: var(--accent-contrast);
+  background: var(--accent);
+}
+.page-btn[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+#projectsGrid.is-changing > article {
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projectsGrid.is-changing > article {
+    animation: none;
   }
 }
