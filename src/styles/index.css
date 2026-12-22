@@ -53,24 +53,6 @@ html.dark {
   background: rgba(161, 161, 170, 0.6);
 }
 
-/* Cursor para la animación de máquina de escribir */
-@keyframes cursor-blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.typewriter-cursor {
-  display: inline-block;
-  margin-left: 2px;
-  animation: cursor-blink 0.8s ease-in-out infinite;
-  color: var(--text-muted);
-  font-weight: 300;
-}
-
 /* AOS: movimientos más cortos y suaves */
 [data-aos="fade-up"] {
   transform: translate3d(0, 32px, 0);
@@ -176,28 +158,71 @@ img.crop-scrollbar {
   max-width: none;
 }
 
-/* Modal de capturas: fade del fondo + entrada del panel (sheet en móvil, zoom en desktop) */
-#proyecto2Modal {
+/* Modales (capturas y contacto): fade del fondo + entrada del panel (sheet en móvil, zoom en desktop) */
+:is(#proyecto2Modal, #contactModal) {
   opacity: 0;
   backdrop-filter: blur(0);
   transition:
     opacity 0.25s ease,
     backdrop-filter 0.25s ease;
 }
-#proyecto2Modal.is-open {
+:is(#proyecto2Modal, #contactModal).is-open {
   opacity: 1;
   backdrop-filter: blur(6px);
 }
-#proyecto2Modal .modal-panel {
+:is(#proyecto2Modal, #contactModal) .modal-panel {
   transform: translateY(2rem) scale(0.97);
   opacity: 0;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.25s ease;
 }
-#proyecto2Modal.is-open .modal-panel {
+:is(#proyecto2Modal, #contactModal).is-open .modal-panel {
   transform: none;
   opacity: 1;
+}
+
+/* Contacto: los campos entran en cascada y el check de envío se dibuja */
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+#contactModal.is-open .contact-form > * {
+  animation: field-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+#contactModal.is-open .contact-form > :nth-child(4) {
+  animation-delay: 0.07s;
+}
+#contactModal.is-open .contact-form > :nth-child(5) {
+  animation-delay: 0.14s;
+}
+#contactModal.is-open .contact-form > :nth-child(n + 6) {
+  animation-delay: 0.21s;
+}
+.contact-success {
+  animation: field-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.contact-success :is(circle, path) {
+  stroke-dasharray: 1;
+  animation: draw 0.6s ease backwards;
+}
+.contact-success path {
+  animation-delay: 0.45s;
+  animation-duration: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #contactModal.is-open .contact-form > *,
+  .contact-success,
+  .contact-success :is(circle, path) {
+    animation: none;
+  }
 }
 
 /* Carrusel: la captura activa entra con un leve zoom/fade */
@@ -221,11 +246,11 @@ img.crop-scrollbar {
   height: min(70vh, 56vw);
 }
 @media (max-width: 639px) {
-  #proyecto2Modal {
+  :is(#proyecto2Modal, #contactModal) {
     align-items: flex-end;
     padding: 0;
   }
-  #proyecto2Modal .modal-panel {
+  :is(#proyecto2Modal, #contactModal) .modal-panel {
     max-width: none;
     border-radius: 1rem 1rem 0 0;
     border-bottom: 0;
@@ -254,8 +279,8 @@ img.crop-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #proyecto2Modal,
-  #proyecto2Modal .modal-panel,
+  :is(#proyecto2Modal, #contactModal),
+  :is(#proyecto2Modal, #contactModal) .modal-panel,
   #modalCarouselTrack,
   #modalCarouselTrack img,
   .modal-dot {

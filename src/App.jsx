@@ -9,6 +9,7 @@ import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ScreenshotsModal from "./components/ScreenshotsModal.jsx";
+import ContactModal from "./components/ContactModal.jsx";
 
 function useScrollAnimations() {
   useEffect(() => {
@@ -34,6 +35,13 @@ export default function App() {
     setModalOpen(true);
   }, []);
   const closeModal = useCallback(() => setModalOpen(false), []);
+  const [contactOpen, setContactOpen] = useState(false);
+  const openContact = useCallback((e) => {
+    e.preventDefault(); // sin JavaScript, el enlace sigue abriendo el correo
+    e.currentTarget.focus();
+    setContactOpen(true);
+  }, []);
+  const closeContact = useCallback(() => setContactOpen(false), []);
   useScrollAnimations();
 
   return (
@@ -44,11 +52,12 @@ export default function App() {
         <About />
         <Projects onOpenScreenshots={openModal} />
         <Skills />
-        <Contact />
+        <Contact onOpenForm={openContact} />
       </main>
       <Footer />
       {/* Fuera de <main>: el transform de AOS rompería su position: fixed */}
       <ScreenshotsModal open={modalOpen} onClose={closeModal} />
+      <ContactModal open={contactOpen} onClose={closeContact} />
     </I18nProvider>
   );
 }

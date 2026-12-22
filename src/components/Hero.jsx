@@ -1,9 +1,10 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "../i18n.jsx";
 import { LINKEDIN } from "../data/links.js";
 import ExternalLink from "./ExternalLink.jsx";
 import { Icon, StrokeIcon } from "./Icon.jsx";
-import Typewriter from "./Typewriter.jsx";
+import NameShine from "./NameShine.jsx";
+import TextType from "./TextType.jsx";
 
 function Portrait({ className, imgClassName }) {
   return (
@@ -24,11 +25,19 @@ function Portrait({ className, imgClassName }) {
 
 export default function Hero() {
   const { t } = useI18n();
-  const desktopWords = useMemo(() => [t("hero", "hero-second"), ...t("hero", "hero-variants")], [t]);
-  const mobileWords = useMemo(
-    () => [t("hero", "hero-second-mobile"), ...t("hero", "hero-variants-mobile")],
-    [t],
-  );
+  // En móvil se usan textos más cortos. El prerenderizado asume escritorio.
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 640px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const suffix = isDesktop ? "" : "-mobile";
+  const words = [t("hero", `hero-second${suffix}`), ...t("hero", `hero-variants${suffix}`)];
 
   return (
     <section className="md:min-h-[70vh] flex items-center py-2 md:py-0" id="me">
@@ -45,10 +54,28 @@ export default function Hero() {
             />
             <div className="min-w-0 space-y-0.5 sm:space-y-2">
               <h1 className="text-3xl min-[400px]:text-4xl sm:text-6xl font-bold tracking-tight text-main leading-tight">
-                Jhon Cordova
+                <NameShine text="Jhon Cordova" />
               </h1>
               <h2 className="text-sm sm:text-xl text-muted font-normal tracking-tight min-h-[1.75rem] sm:min-h-[2rem]">
-                <Typewriter desktopWords={desktopWords} mobileWords={mobileWords} />
+                <TextType
+                  // La key reinicia la escritura al cambiar de idioma o de ancho.
+                  key={words.join()}
+                  as="span"
+                  text={words}
+                  typingSpeed={75}
+                  pauseDuration={1500}
+                  deletingSpeed={50}
+                  deleteMode="backspace"
+                  typeEffect="none"
+                  mistakes={0}
+                  cursorStyle="underscore"
+                  cursorGlide
+                  showCursor
+                  cursorColor="currentColor"
+                  cursorBlinkDuration={0.5}
+                  cursorCharacter="_"
+                  prefix=""
+                />
               </h2>
             </div>
           </div>

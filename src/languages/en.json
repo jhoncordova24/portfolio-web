@@ -30,22 +30,22 @@
     "projects": {
         "projects-title": "Projects",
         "projects-subtitle": "These are some projects I have developed.",
-        "apsis-title": "APSIS · Software Studio",
-        "apsis-desc": "My software venture: we design and build custom websites, apps and systems, made to grow with you.",
+        "apsis-title": "Apsis",
+        "apsis-desc": "My software venture: custom websites, apps and systems.",
         "page-prev": "Previous page",
         "page-next": "Next page",
         "vri-title": "Vice-Rectorate of Research",
-        "vri-desc": "Official portal of the Vice-Rectorate of Research of the National University of Piura, designed to showcase scientific production and institutional progress.",
+        "vri-desc": "Official research portal of the National University of Piura.",
         "project2-title": "Administrative Management System",
-        "project2-desc": "Web system for administrative and academic management: issued documents, institutional agenda, thesis control, department budgets, and automated expense control.",
+        "project2-desc": "Manages documents, agenda, assignments, budgets and expenses.",
         "bunker-title": "El Bunker",
-        "bunker-desc": "Liquor store website with a category-based catalog, product pages and WhatsApp ordering.",
+        "bunker-desc": "Online liquor store with a catalog and WhatsApp ordering.",
         "project4-title": "Isaac Newton School",
-        "project4-desc": "Institutional platform with an administrative panel for content management.",
+        "project4-desc": "School platform with an admin panel for managing content.",
         "project5-title": "FX Rate · Currency Converter",
-        "project5-desc": "Agile web tool for real-time currency conversion with updated rates.",
+        "project5-desc": "Currency converter with real-time rates.",
         "project6-title": "Systems Eng. Portal",
-        "project6-desc": "Centralized portal to connect professors and students with academic resources."
+        "project6-desc": "Academic resources for professors and students."
     },
     "skills": {
         "skills-title": "Technical Skills",
@@ -56,10 +56,19 @@
     "contact": {
         "contact-title": "Contact",
         "contact-subtitle": "Do you have an idea or technical proposal? Send me a message and let's talk.",
-        "contact-button": "Contact me"
+        "contact-button": "Contact me",
+        "form-title": "Send me a message",
+        "form-name": "Name",
+        "form-email": "Email",
+        "form-message": "Message",
+        "form-send": "Send message",
+        "form-sending": "Sending…",
+        "form-success": "Thanks! Your message was sent. I'll get back to you soon.",
+        "form-error": "Couldn't send it. Email me directly at",
+        "form-close": "Close"
     },
     "footer": {
-        "footer-copy": "© 2026 · Developed by Jhon Cordova"
+        "footer-copy": "Developed by Jhon Cordova © 2026"
     },
     "modals": {
         "modal-proyecto2": "Administrative Management System",

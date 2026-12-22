@@ -3,81 +3,35 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n.jsx";
 import { SCREENSHOTS } from "../data/projects.js";
 import { ChevronLeft, ChevronRight, StrokeIcon } from "./Icon.jsx";
+import useModal from "./useModal.js";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const SWIPE_THRESHOLD = 50;
-const CLOSE_MS = 300;
 const TOTAL = SCREENSHOTS.length;
 const ARROW_CLASS =
   "absolute top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/70 transition-colors";
 
-function trapFocus(e, modal) {
-  const focusables = [...modal.querySelectorAll(FOCUSABLE)];
-  const first = focusables[0];
-  const last = focusables.at(-1);
-  const active = document.activeElement;
-
-  if (!modal.contains(active) || (!e.shiftKey && active === last)) {
-    e.preventDefault();
-    first.focus();
-  } else if (e.shiftKey && active === first) {
-    e.preventDefault();
-    last.focus();
-  }
-}
-
 export default function ScreenshotsModal({ open, onClose }) {
   const { t } = useI18n();
-  const [displayed, setDisplayed] = useState(false); // ocupa la pantalla (sin "hidden")
-  const [active, setActive] = useState(false); // clase que dispara la transición
   const [slide, setSlide] = useState(0);
-  const modalRef = useRef(null);
   const closeRef = useRef(null);
-  const triggerRef = useRef(null);
   const touchX = useRef(null);
+  const { modalRef, displayed, active } = useModal(open, onClose, closeRef);
 
   const move = (delta) => setSlide((current) => (current + delta + TOTAL) % TOTAL);
 
-  // Mostrar primero y activar después, para que la transición de entrada arranque.
   useLayoutEffect(() => {
-    if (!open) return;
-    setDisplayed(true);
-    setSlide(0);
+    if (open) setSlide(0);
   }, [open]);
-
-  useLayoutEffect(() => {
-    if (!open || !displayed) return;
-    triggerRef.current = document.activeElement;
-    modalRef.current.offsetWidth; // fuerza reflow
-    setActive(true);
-    document.body.style.overflow = "hidden";
-    closeRef.current.focus();
-    return () => {
-      setActive(false);
-      document.body.style.overflow = "";
-    };
-  }, [open, displayed]);
-
-  // Al cerrar: devolver el foco y ocultar del todo cuando termina la transición.
-  // (El foco va en useEffect: durante el commit React restauraría el anterior.)
-  useEffect(() => {
-    if (open || !displayed) return;
-    triggerRef.current?.focus();
-    const timer = setTimeout(() => setDisplayed(false), CLOSE_MS);
-    return () => clearTimeout(timer);
-  }, [open, displayed]);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowLeft") move(-1);
       else if (e.key === "ArrowRight") move(1);
-      else if (e.key === "Tab") trapFocus(e, modalRef.current);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  }, [open]);
 
   function onTouchEnd(e) {
     if (touchX.current === null) return;

@@ -30,22 +30,22 @@
     "projects": {
         "projects-title": "Proyectos",
         "projects-subtitle": "Estos son algunos proyectos que he desarrollado.",
-        "apsis-title": "APSIS · Estudio de Software",
-        "apsis-desc": "Mi emprendimiento de software: diseñamos y desarrollamos webs, apps y sistemas a medida, pensados para crecer contigo.",
+        "apsis-title": "Apsis",
+        "apsis-desc": "Mi emprendimiento de software: webs, apps y sistemas a medida.",
         "page-prev": "Página anterior",
         "page-next": "Página siguiente",
         "vri-title": "Vicerrectorado de Investigación",
-        "vri-desc": "Portal oficial del Vicerrectorado de Investigación de la Universidad Nacional de Piura, diseñado para visibilizar la producción científica y el avance institucional.",
+        "vri-desc": "Portal oficial de investigación de la Universidad Nacional de Piura.",
         "project2-title": "Sistema de Gestión Administrativa",
-        "project2-desc": "Sistema web de gestión administrativa y académica: documentos emitidos, agenda institucional, control de tesis, presupuestos del área y control automático de gastos.",
+        "project2-desc": "Gestión de documentos, agenda, trabajos, presupuestos y gastos.",
         "bunker-title": "El Bunker",
-        "bunker-desc": "Sitio web de licorería con catálogo por categorías, fichas de producto y pedidos por WhatsApp.",
+        "bunker-desc": "Licorería online con catálogo y pedidos por WhatsApp.",
         "project4-title": "Colegio Isaac Newton",
-        "project4-desc": "Plataforma institucional con panel administrativo para gestión de contenidos.",
+        "project4-desc": "Plataforma escolar con panel para administrar contenidos.",
         "project5-title": "FX Rate · Conversor de Divisas",
-        "project5-desc": "Herramienta web ágil para conversión de divisas en tiempo real con tasas actualizadas.",
+        "project5-desc": "Conversor de divisas con tasas en tiempo real.",
         "project6-title": "Portal de Ing. de Sistemas",
-        "project6-desc": "Portal centralizado para conectar docentes y estudiantes con recursos académicos."
+        "project6-desc": "Recursos académicos para docentes y estudiantes."
     },
     "skills": {
         "skills-title": "Habilidades Técnicas",
@@ -56,10 +56,19 @@
     "contact": {
         "contact-title": "Contacto",
         "contact-subtitle": "¿Tienes una idea o propuesta técnica? Escríbeme y lo conversamos.",
-        "contact-button": "Contáctame"
+        "contact-button": "Contáctame",
+        "form-title": "Envíame un mensaje",
+        "form-name": "Nombre",
+        "form-email": "Correo",
+        "form-message": "Mensaje",
+        "form-send": "Enviar mensaje",
+        "form-sending": "Enviando…",
+        "form-success": "¡Gracias! Tu mensaje fue enviado. Te responderé pronto.",
+        "form-error": "No se pudo enviar. Escríbeme directamente a",
+        "form-close": "Cerrar"
     },
     "footer": {
-        "footer-copy": "© 2026 · Desarrollado por Jhon Cordova"
+        "footer-copy": "Desarrollado por Jhon Cordova © 2026"
     },
     "modals": {
         "modal-proyecto2": "Sistema de Gestión Administrativa",
