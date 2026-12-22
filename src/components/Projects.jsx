@@ -7,17 +7,31 @@ import ProjectCard from "./ProjectCard.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 
 const PAGE_SIZE = 4;
-const TOTAL_PAGES = Math.ceil(PROJECTS.length / PAGE_SIZE);
+const FILTERS = ["all", "prod", "dev", "academic"];
+const byStatus = (status) =>
+  status === "all" ? PROJECTS : PROJECTS.filter((project) => project.status === status);
 
 export default function Projects({ onOpenScreenshots }) {
   const { t } = useI18n();
   const sectionRef = useRef(null);
   const [page, setPage] = useState(0);
-  // Las tarjetas solo se animan al cambiar de página, no en la carga inicial.
+  const [filter, setFilter] = useState("all");
+  // Las tarjetas solo se animan al cambiar de página o de filtro, no en la carga inicial.
   const [changed, setChanged] = useState(false);
 
+  const filtered = byStatus(filter);
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const visible = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
+  function changeFilter(next) {
+    if (next === filter) return;
+    setFilter(next);
+    setPage(0);
+    setChanged(true);
+  }
+
   function goTo(next) {
-    if (next < 0 || next >= TOTAL_PAGES || next === page) return;
+    if (next < 0 || next >= totalPages || next === page) return;
     setPage(next);
     setChanged(true);
   }
@@ -28,7 +42,7 @@ export default function Projects({ onOpenScreenshots }) {
     if (sectionRef.current.getBoundingClientRect().top < 0) sectionRef.current.scrollIntoView();
     // La altura cambió: recalcular las animaciones de las secciones de abajo
     AOS.refresh();
-  }, [page, changed]);
+  }, [page, filter, changed]);
 
   return (
     <section ref={sectionRef} className="space-y-12" id="projects" data-aos="fade-up">
@@ -38,21 +52,41 @@ export default function Projects({ onOpenScreenshots }) {
         subtitle={t("projects", "projects-subtitle")}
       />
 
+      {/* En móvil las píldoras van en una fila deslizable hasta los bordes de la pantalla */}
+      <div
+        className="flex gap-2 overflow-x-auto -mx-6 px-6 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0"
+        role="group"
+        aria-label={t("projects", "filter-label")}
+      >
+        {FILTERS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            className="filter-pill shrink-0 whitespace-nowrap"
+            aria-pressed={id === filter}
+            onClick={() => changeFilter(id)}
+          >
+            {t("projects", `filter-${id}`)}
+            <span className="font-mono text-[10px] opacity-60">{byStatus(id).length}</span>
+          </button>
+        ))}
+      </div>
+
       <div
         id="projectsGrid"
         className={`grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10 items-start ${changed ? "is-changing" : ""}`}
       >
-        {PROJECTS.map((project, i) => (
+        {PROJECTS.map((project) => (
           <ProjectCard
             key={project.key}
             project={project}
-            hidden={Math.floor(i / PAGE_SIZE) !== page}
+            hidden={!visible.includes(project)}
             onOpenScreenshots={onOpenScreenshots}
           />
         ))}
       </div>
 
-      {TOTAL_PAGES > 1 && (
+      {totalPages > 1 && (
         <nav className="flex items-center justify-center gap-2" aria-label="Paginación de proyectos">
           {/* aria-disabled en vez de disabled para no perder el foco del teclado */}
           <button
@@ -65,7 +99,7 @@ export default function Projects({ onOpenScreenshots }) {
             <span className="sr-only">{t("projects", "page-prev")}</span>
           </button>
           <div className="flex items-center gap-1">
-            {Array.from({ length: TOTAL_PAGES }, (_, i) => (
+            {Array.from({ length: totalPages }, (_, i) => (
               <button
                 key={i}
                 type="button"
@@ -80,7 +114,7 @@ export default function Projects({ onOpenScreenshots }) {
           <button
             type="button"
             className="page-btn"
-            aria-disabled={page === TOTAL_PAGES - 1}
+            aria-disabled={page === totalPages - 1}
             onClick={() => goTo(page + 1)}
           >
             <ChevronRight {...ROUND} />

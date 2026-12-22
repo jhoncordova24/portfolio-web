@@ -1,9 +1,10 @@
 // Para agregar un proyecto: suma un objeto aquí, su imagen en public/assets/img/projects/
 // y los textos "<key>-title" y "<key>-desc" en languages/es.json y en.json.
 //
+// status: "prod" (en producción) | "dev" (en desarrollo) | "academic" (académico)
 // linkIcon: "web" | "github" | "eye"
 // cropScrollbar: recorta la barra de scroll que salió en la captura
-// Sin url, la tarjeta abre el modal de capturas.
+// screenshots: con capturas, la imagen abre el modal; la url (si hay) queda como botón aparte.
 const TECH = {
   astro: "Astro",
   css3: "CSS",
@@ -21,9 +22,13 @@ const TECH = {
 };
 const tech = (...icons) => icons.map((icon) => ({ icon, name: TECH[icon] }));
 
+const screenshots = (folder, total) =>
+  Array.from({ length: total }, (_, i) => `/assets/img/projects/${folder}/captura-${i + 1}.avif`);
+
 export const PROJECTS = [
   {
     key: "apsis",
+    status: "dev",
     url: "https://apsis-pe.pages.dev/",
     linkLabel: "Visitar APSIS",
     linkIcon: "web",
@@ -33,7 +38,19 @@ export const PROJECTS = [
     tech: tech("nextjs", "typescript", "tailwindcss"),
   },
   {
+    key: "maxidescuento",
+    status: "dev",
+    url: "https://maxidescuentos.pages.dev/",
+    linkLabel: "Visitar MaxiDescuento",
+    linkIcon: "web",
+    image: "maxidescuento.avif",
+    alt: "MaxiDescuento - Tienda online con panel de administración",
+    screenshots: screenshots("maxidescuento", 4),
+    tech: tech("react", "javascript", "tailwindcss", "laravel", "mysql"),
+  },
+  {
     key: "vri",
+    status: "prod",
     url: "https://vri.unp.edu.pe/",
     linkLabel: "Visitar Portal VRI",
     linkIcon: "web",
@@ -44,14 +61,15 @@ export const PROJECTS = [
   },
   {
     key: "project2",
-    linkLabel: "Ver capturas",
-    linkIcon: "eye",
+    status: "prod",
     image: "gestion-documentaria.avif",
     alt: "Sistema de Gestión Administrativa",
+    screenshots: ["/assets/img/projects/gestion-documentaria.avif", ...screenshots("gestion-documentaria", 7)],
     tech: tech("laravel", "javascript", "html5", "css3", "mysql"),
   },
   {
     key: "project5",
+    status: "prod",
     url: "https://convertidor-de-monedas.vercel.app/",
     linkLabel: "Demo en vivo",
     linkIcon: "web",
@@ -62,6 +80,7 @@ export const PROJECTS = [
   },
   {
     key: "bunker",
+    status: "prod",
     url: "https://bunkerlicoreria.netlify.app/",
     linkLabel: "Demo en vivo",
     linkIcon: "web",
@@ -71,6 +90,7 @@ export const PROJECTS = [
   },
   {
     key: "project4",
+    status: "academic",
     url: "https://github.com/jhoncordova24/school-management-system-with-admin-panel",
     linkLabel: "Repositorio GitHub",
     linkIcon: "github",
@@ -81,6 +101,7 @@ export const PROJECTS = [
   },
   {
     key: "project6",
+    status: "academic",
     url: "https://github.com/jhoncordova24/faculty-of-systems-portal",
     linkLabel: "Repositorio GitHub",
     linkIcon: "github",
@@ -90,9 +111,3 @@ export const PROJECTS = [
     tech: tech("java", "javascript", "html5", "css3", "mysql"),
   },
 ];
-
-// Capturas del modal (gestión documentaria)
-export const SCREENSHOTS = Array.from(
-  { length: 7 },
-  (_, i) => `/assets/img/projects/gestion-documentaria/captura-${i + 1}.avif`,
-);

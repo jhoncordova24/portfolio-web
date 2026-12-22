@@ -32,8 +32,18 @@
         "projects-subtitle": "These are some projects I have developed.",
         "apsis-title": "Apsis",
         "apsis-desc": "My software venture: custom websites, apps and systems.",
+        "filter-label": "Filter projects by status",
+        "filter-all": "All",
+        "filter-prod": "In production",
+        "filter-dev": "In development",
+        "filter-academic": "Academic",
+        "status-prod": "Production",
+        "status-dev": "In development",
+        "status-academic": "Academic",
         "page-prev": "Previous page",
         "page-next": "Next page",
+        "maxidescuento-title": "MaxiDescuento",
+        "maxidescuento-desc": "Online store with cart, WhatsApp orders and an admin panel.",
         "vri-title": "Vice-Rectorate of Research",
         "vri-desc": "Official research portal of the National University of Piura.",
         "project2-title": "Administrative Management System",
@@ -71,7 +81,6 @@
         "footer-copy": "Developed by Jhon Cordova © 2026"
     },
     "modals": {
-        "modal-proyecto2": "Administrative Management System",
         "modal-proyecto4": "Book and Magazine Manager"
     }
 }

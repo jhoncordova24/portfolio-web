@@ -1,23 +1,24 @@
 // Modal con carrusel de capturas: accesible por teclado, con foco atrapado y gesto táctil.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n.jsx";
-import { SCREENSHOTS } from "../data/projects.js";
 import { ChevronLeft, ChevronRight, StrokeIcon } from "./Icon.jsx";
 import useModal from "./useModal.js";
 
 const SWIPE_THRESHOLD = 50;
-const TOTAL = SCREENSHOTS.length;
 const ARROW_CLASS =
   "absolute top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/40 text-white hover:bg-black/70 transition-colors";
 
-export default function ScreenshotsModal({ open, onClose }) {
+export default function ScreenshotsModal({ project, open, onClose }) {
   const { t } = useI18n();
   const [slide, setSlide] = useState(0);
   const closeRef = useRef(null);
   const touchX = useRef(null);
   const { modalRef, displayed, active } = useModal(open, onClose, closeRef);
 
-  const move = (delta) => setSlide((current) => (current + delta + TOTAL) % TOTAL);
+  // El proyecto se conserva al cerrar para que el contenido no desaparezca durante la animación.
+  const screenshots = project?.screenshots ?? [];
+  const total = screenshots.length;
+  const move = (delta) => setSlide((current) => (current + delta + total) % total);
 
   useLayoutEffect(() => {
     if (open) setSlide(0);
@@ -31,7 +32,7 @@ export default function ScreenshotsModal({ open, onClose }) {
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [open, total]);
 
   function onTouchEnd(e) {
     if (touchX.current === null) return;
@@ -55,7 +56,7 @@ export default function ScreenshotsModal({ open, onClose }) {
       <div className="modal-panel relative w-full max-w-5xl rounded-2xl bg-surface border border-subtle shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4">
           <h3 id="proyecto2ModalTitle" className="text-sm font-semibold text-main">
-            {t("modals", "modal-proyecto2")}
+            {project && t("projects", `${project.key}-title`)}
           </h3>
           <button
             ref={closeRef}
@@ -88,7 +89,7 @@ export default function ScreenshotsModal({ open, onClose }) {
               className="flex h-full"
               style={{ transform: `translateX(-${slide * 100}%)` }}
             >
-              {SCREENSHOTS.map((src, i) => (
+              {screenshots.map((src, i) => (
                 <img
                   key={src}
                   src={src}
@@ -116,11 +117,11 @@ export default function ScreenshotsModal({ open, onClose }) {
               <ChevronRight />
             </button>
             <p className="sr-only" aria-live="polite">
-              {`${slide + 1} / ${TOTAL}`}
+              {`${slide + 1} / ${total}`}
             </p>
           </div>
           <div className="flex justify-center gap-1.5 mt-4 text-main" aria-hidden="true">
-            {SCREENSHOTS.map((src, i) => (
+            {screenshots.map((src, i) => (
               <span key={src} className={`modal-dot ${i === slide ? "is-active" : ""}`} />
             ))}
           </div>

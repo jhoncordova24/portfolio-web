@@ -4,19 +4,26 @@ import { Icon } from "./Icon.jsx";
 
 export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
   const { t } = useI18n();
-  const { key, url, linkLabel, linkIcon, image, alt, cropScrollbar, tech } = project;
+  const { key, status, url, linkLabel, linkIcon, screenshots, image, alt, cropScrollbar, tech } = project;
 
-  // Con url la tarjeta es un enlace; sin url, un botón que abre las capturas.
-  const Action = url ? ExternalLink : "button";
-  const actionProps = {
-    "aria-label": linkLabel,
-    ...(url ? { href: url } : { type: "button", onClick: onOpenScreenshots }),
+  // Con capturas la imagen abre el modal; sin ellas, la tarjeta es un enlace a la url.
+  const gallery = screenshots && {
+    Tag: "button",
+    icon: "eye",
+    props: { type: "button", "aria-label": "Ver capturas", onClick: (e) => onOpenScreenshots(project, e) },
   };
+  const link = url && {
+    Tag: ExternalLink,
+    icon: linkIcon,
+    props: { href: url, "aria-label": linkLabel },
+  };
+  const actions = [gallery, link].filter(Boolean);
+  const [main] = actions;
 
   return (
     <article className="group space-y-4" hidden={hidden}>
-      <Action
-        {...actionProps}
+      <main.Tag
+        {...main.props}
         className="block w-full overflow-hidden rounded-3xl ring-1 ring-inset ring-black/5 dark:ring-white/10"
       >
         <img
@@ -26,10 +33,15 @@ export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
           decoding="async"
           className={`${cropScrollbar ? "crop-scrollbar " : ""}w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
         />
-      </Action>
+      </main.Tag>
       <div className="flex items-start justify-between gap-4 px-1">
         <div className="space-y-1.5">
-          <h3 className="font-semibold text-base text-main">{t("projects", `${key}-title`)}</h3>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <h3 className="font-semibold text-base text-main">{t("projects", `${key}-title`)}</h3>
+            <span className="px-2 py-0.5 rounded-full border border-subtle font-mono text-[10px] uppercase tracking-wider text-muted">
+              {t("projects", `status-${status}`)}
+            </span>
+          </div>
           <p className="text-xs text-muted leading-relaxed font-light line-clamp-2">
             {t("projects", `${key}-desc`)}
           </p>
@@ -44,12 +56,17 @@ export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
             ))}
           </ul>
         </div>
-        <Action
-          {...actionProps}
-          className="shrink-0 p-2 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
-        >
-          <Icon name={linkIcon} className="w-4 h-4 block" />
-        </Action>
+        <div className="flex shrink-0">
+          {actions.map(({ Tag, icon, props }) => (
+            <Tag
+              key={icon}
+              {...props}
+              className="p-2 rounded-full text-muted hover:text-main hover:bg-badge transition-colors"
+            >
+              <Icon name={icon} className="w-4 h-4 block" />
+            </Tag>
+          ))}
+        </div>
       </div>
     </article>
   );

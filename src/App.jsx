@@ -29,9 +29,11 @@ function useScrollAnimations() {
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
-  const openModal = useCallback((e) => {
+  const [galleryProject, setGalleryProject] = useState(null);
+  const openModal = useCallback((project, e) => {
     // Safari no enfoca los botones al hacer clic; el modal devuelve el foco aquí al cerrar.
     e.currentTarget.focus();
+    setGalleryProject(project);
     setModalOpen(true);
   }, []);
   const closeModal = useCallback(() => setModalOpen(false), []);
@@ -56,7 +58,7 @@ export default function App() {
       </main>
       <Footer />
       {/* Fuera de <main>: el transform de AOS rompería su position: fixed */}
-      <ScreenshotsModal open={modalOpen} onClose={closeModal} />
+      <ScreenshotsModal project={galleryProject} open={modalOpen} onClose={closeModal} />
       <ContactModal open={contactOpen} onClose={closeContact} />
     </I18nProvider>
   );
