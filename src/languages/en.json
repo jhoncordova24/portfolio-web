@@ -30,6 +30,10 @@
     "projects": {
         "projects-title": "Projects",
         "projects-subtitle": "These are some projects I have developed.",
+        "apsis-title": "APSIS · Software Studio",
+        "apsis-desc": "My software venture: we design and build custom websites, apps and systems, made to grow with you.",
+        "page-prev": "Previous page",
+        "page-next": "Next page",
         "vri-title": "Vice-Rectorate of Research",
         "vri-desc": "Official portal of the Vice-Rectorate of Research of the National University of Piura, designed to showcase scientific production and institutional progress.",
         "project2-title": "Administrative Management System",
