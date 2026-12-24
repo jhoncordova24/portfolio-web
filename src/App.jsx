@@ -50,7 +50,7 @@ export default function App() {
     <I18nProvider>
       <Navbar />
       <main className="relative max-w-5xl mx-auto px-6 space-y-32 pt-28 pb-20">
-        <Hero />
+        <Hero onOpenForm={openContact} />
         <About />
         <Projects onOpenScreenshots={openModal} />
         <Skills />

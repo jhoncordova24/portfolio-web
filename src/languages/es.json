@@ -75,7 +75,11 @@
         "form-sending": "Enviando…",
         "form-success": "¡Gracias! Tu mensaje fue enviado. Te responderé pronto.",
         "form-error": "No se pudo enviar. Escríbeme directamente a",
-        "form-close": "Cerrar"
+        "form-close": "Cerrar",
+        "form-required": "Completa este campo.",
+        "form-name-short": "Escribe al menos 2 caracteres.",
+        "form-email-invalid": "Escribe un correo válido, como nombre@dominio.com.",
+        "form-message-short": "Escribe al menos 10 caracteres."
     },
     "footer": {
         "footer-copy": "Desarrollado por Jhon Cordova © 2026"

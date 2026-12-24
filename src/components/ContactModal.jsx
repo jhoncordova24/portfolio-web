@@ -4,6 +4,7 @@ import { useI18n } from "../i18n.jsx";
 import { EMAIL } from "../data/links.js";
 import { StrokeIcon } from "./Icon.jsx";
 import useModal from "./useModal.js";
+import { FIELDS, validateField } from "./validateContact.js";
 
 const FORM_NAME = "contact";
 const FIELD_CLASS =
@@ -12,6 +13,7 @@ const FIELD_CLASS =
 export default function ContactModal({ open, onClose }) {
   const { t } = useI18n();
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [errors, setErrors] = useState({}); // campo -> clave del mensaje
   const closeRef = useRef(null);
   const { modalRef, displayed, active } = useModal(open, onClose, closeRef);
 
@@ -27,7 +29,20 @@ export default function ContactModal({ open, onClose }) {
 
   async function onSubmit(e) {
     e.preventDefault();
-    const body = new URLSearchParams(new FormData(e.currentTarget)).toString();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const found = {};
+    for (const field of FIELDS) {
+      data.set(field, data.get(field).trim());
+      found[field] = validateField(field, data.get(field));
+    }
+    setErrors(found);
+    const invalid = FIELDS.find((field) => found[field]);
+    if (invalid) {
+      form.elements.namedItem(invalid).focus();
+      return;
+    }
+    const body = new URLSearchParams(data).toString();
     setStatus("sending");
     try {
       const response = await fetch("/", {
@@ -41,7 +56,29 @@ export default function ContactModal({ open, onClose }) {
     }
   }
 
+  // Un error ya visible se revisa mientras se escribe, para que desaparezca al corregirlo.
+  function onChange(e) {
+    const { name, value } = e.target;
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: validateField(name, value) }));
+  }
+
   const label = (key) => t("contact", key);
+
+  const fieldProps = (field) => ({
+    id: `contact-${field}`,
+    name: field,
+    className: `${FIELD_CLASS}${errors[field] ? " !border-red-500" : ""}`,
+    required: true,
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `contact-${field}-error` : undefined,
+  });
+
+  const fieldError = (field) =>
+    errors[field] && (
+      <p id={`contact-${field}-error`} className="mt-1 text-red-500">
+        {label(errors[field])}
+      </p>
+    );
 
   return (
     <div
@@ -89,24 +126,35 @@ export default function ContactModal({ open, onClose }) {
             data-netlify="true"
             netlify-honeypot="bot-field"
             className="contact-form px-6 pb-6 space-y-4 text-xs font-medium text-muted"
+            noValidate
             onSubmit={onSubmit}
+            onChange={onChange}
           >
             <input type="hidden" name="form-name" value={FORM_NAME} />
             <p className="hidden">
               <input name="bot-field" tabIndex={-1} autoComplete="off" />
             </p>
-            <label className="block">
-              {label("form-name")}
-              <input className={FIELD_CLASS} type="text" name="name" autoComplete="name" required maxLength={100} />
-            </label>
-            <label className="block">
-              {label("form-email")}
-              <input className={FIELD_CLASS} type="email" name="email" autoComplete="email" required maxLength={150} />
-            </label>
-            <label className="block">
-              {label("form-message")}
-              <textarea className={`${FIELD_CLASS} resize-none`} name="message" rows={4} required maxLength={2000} />
-            </label>
+            <div>
+              <label className="block" htmlFor="contact-name">
+                {label("form-name")}
+              </label>
+              <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={100} />
+              {fieldError("name")}
+            </div>
+            <div>
+              <label className="block" htmlFor="contact-email">
+                {label("form-email")}
+              </label>
+              <input {...fieldProps("email")} type="email" autoComplete="email" maxLength={150} />
+              {fieldError("email")}
+            </div>
+            <div>
+              <label className="block" htmlFor="contact-message">
+                {label("form-message")}
+              </label>
+              <textarea {...fieldProps("message")} className={`${fieldProps("message").className} resize-none`} rows={4} maxLength={2000} />
+              {fieldError("message")}
+            </div>
             {status === "error" && (
               <p role="alert" className="text-main">
                 {label("form-error")}{" "}

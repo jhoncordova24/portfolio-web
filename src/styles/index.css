@@ -360,3 +360,20 @@ img.crop-scrollbar {
     animation: none;
   }
 }
+
+/* Olas del retrato: el SVG mide el doble y se desplaza un periodo, así el bucle no salta */
+.wave {
+  animation: wave-drift 6s linear infinite;
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}

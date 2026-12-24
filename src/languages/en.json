@@ -75,7 +75,11 @@
         "form-sending": "Sending…",
         "form-success": "Thanks! Your message was sent. I'll get back to you soon.",
         "form-error": "Couldn't send it. Email me directly at",
-        "form-close": "Close"
+        "form-close": "Close",
+        "form-required": "Fill out this field.",
+        "form-name-short": "Enter at least 2 characters.",
+        "form-email-invalid": "Enter a valid email, like name@domain.com.",
+        "form-message-short": "Enter at least 10 characters."
     },
     "footer": {
         "footer-copy": "Developed by Jhon Cordova © 2026"

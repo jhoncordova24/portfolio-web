@@ -2,11 +2,10 @@ export default function SectionHeading({ number, title, subtitle, centered = fal
   return (
     <div {...props}>
       <span
-        className={`flex items-center gap-2.5 ${centered ? "justify-center " : ""}mb-2 font-mono text-[11px] tracking-[0.2em] text-muted`}
+        className="block mb-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-main"
         aria-hidden="true"
       >
-        <span className="text-main font-semibold">{number}</span>
-        <span className="h-px w-8 bg-current opacity-40" />
+        {number}
       </span>
       <h2
         className={`text-2xl ${centered ? "sm:text-3xl " : ""}font-bold tracking-tight text-main`}

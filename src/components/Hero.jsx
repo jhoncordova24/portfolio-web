@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../i18n.jsx";
-import { LINKEDIN } from "../data/links.js";
-import ExternalLink from "./ExternalLink.jsx";
-import { Icon, StrokeIcon } from "./Icon.jsx";
+import { EMAIL } from "../data/links.js";
 import NameShine from "./NameShine.jsx";
 import TextType from "./TextType.jsx";
 
@@ -11,19 +9,28 @@ function Portrait({ className, imgClassName }) {
     <div
       className={`relative rounded-full overflow-hidden bg-gradient-to-b from-zinc-900 to-white dark:from-white dark:to-zinc-950 flex items-end justify-center shadow-sm ${className}`}
     >
+      {/* Ola desenfocada: mueve el degradado sin dibujar bordes. Sobresale 1.5rem para que el blur no aclare los lados. */}
+      <svg
+        className="wave absolute -bottom-6 -left-6 w-[calc(200%+6rem)] h-[65%] blur-lg opacity-60 fill-white dark:fill-zinc-950"
+        viewBox="0 0 200 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 27Q25 4 50 27T100 27T150 27T200 27V100H0Z" />
+      </svg>
       <img
         src="/assets/img/perfil.webp"
         width="240"
         height="288"
         alt="Jhon Cordova"
         decoding="async"
-        className={`h-auto object-contain ${imgClassName}`}
+        className={`relative h-auto object-contain ${imgClassName}`}
       />
     </div>
   );
 }
 
-export default function Hero() {
+export default function Hero({ onOpenForm }) {
   const { t } = useI18n();
   // En móvil se usan textos más cortos. El prerenderizado asume escritorio.
   const [isDesktop, setIsDesktop] = useState(true);
@@ -91,16 +98,14 @@ export default function Hero() {
             >
               {t("hero", "hero-btn-projects")}
             </a>
-            <ExternalLink
-              href={LINKEDIN}
-              className="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-lg border border-subtle hover:border-muted text-main text-xs sm:text-sm font-medium transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            <a
+              href={`mailto:${EMAIL}`}
+              aria-haspopup="dialog"
+              onClick={onOpenForm}
+              className="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-lg border border-subtle hover:border-muted text-main text-xs sm:text-sm font-medium transition-all text-center whitespace-nowrap"
             >
-              <Icon name="linkedin" className="w-4 h-4 shrink-0" />
-              <span>LinkedIn</span>
-              <StrokeIcon className="w-3.5 h-3.5 shrink-0">
-                <path d="M7 17l9.2-9.2M17 17V7.8H7.8" />
-              </StrokeIcon>
-            </ExternalLink>
+              {t("contact", "contact-button")}
+            </a>
           </div>
         </div>
 
