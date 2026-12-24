@@ -68,7 +68,7 @@
         "contact-subtitle": "Do you have an idea or technical proposal? Send me a message and let's talk.",
         "contact-button": "Contact me",
         "form-title": "Send me a message",
-        "form-name": "Name",
+        "form-name": "Full name",
         "form-email": "Email",
         "form-message": "Message",
         "form-send": "Send message",
@@ -77,7 +77,8 @@
         "form-error": "Couldn't send it. Email me directly at",
         "form-close": "Close",
         "form-required": "Fill out this field.",
-        "form-name-short": "Enter at least 2 characters.",
+        "form-name-invalid": "Use letters only, no numbers or symbols.",
+        "form-name-full": "Enter your first and last name.",
         "form-email-invalid": "Enter a valid email, like name@domain.com.",
         "form-message-short": "Enter at least 10 characters."
     },

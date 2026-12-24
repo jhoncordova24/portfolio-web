@@ -68,7 +68,7 @@
         "contact-subtitle": "¿Tienes una idea o propuesta técnica? Escríbeme y lo conversamos.",
         "contact-button": "Contáctame",
         "form-title": "Envíame un mensaje",
-        "form-name": "Nombre",
+        "form-name": "Nombres y apellidos",
         "form-email": "Correo",
         "form-message": "Mensaje",
         "form-send": "Enviar mensaje",
@@ -77,7 +77,8 @@
         "form-error": "No se pudo enviar. Escríbeme directamente a",
         "form-close": "Cerrar",
         "form-required": "Completa este campo.",
-        "form-name-short": "Escribe al menos 2 caracteres.",
+        "form-name-invalid": "Usa solo letras, sin números ni símbolos.",
+        "form-name-full": "Escribe tu nombre y tu apellido.",
         "form-email-invalid": "Escribe un correo válido, como nombre@dominio.com.",
         "form-message-short": "Escribe al menos 10 caracteres."
     },
