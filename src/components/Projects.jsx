@@ -87,7 +87,7 @@ export default function Projects({ onOpenScreenshots }) {
       </div>
 
       {totalPages > 1 && (
-        <nav className="flex items-center justify-center gap-2" aria-label="Paginación de proyectos">
+        <nav className="flex items-center justify-center gap-2" aria-label={t("a11y", "pagination")}>
           {/* aria-disabled en vez de disabled para no perder el foco del teclado */}
           <button
             type="button"

@@ -159,25 +159,25 @@ img.crop-scrollbar {
 }
 
 /* Modales (capturas y contacto): fade del fondo + entrada del panel (sheet en móvil, zoom en desktop) */
-:is(#proyecto2Modal, #contactModal) {
+:is(#screenshotsModal, #contactModal) {
   opacity: 0;
   backdrop-filter: blur(0);
   transition:
     opacity 0.25s ease,
     backdrop-filter 0.25s ease;
 }
-:is(#proyecto2Modal, #contactModal).is-open {
+:is(#screenshotsModal, #contactModal).is-open {
   opacity: 1;
   backdrop-filter: blur(6px);
 }
-:is(#proyecto2Modal, #contactModal) .modal-panel {
+:is(#screenshotsModal, #contactModal) .modal-panel {
   transform: translateY(2rem) scale(0.97);
   opacity: 0;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.25s ease;
 }
-:is(#proyecto2Modal, #contactModal).is-open .modal-panel {
+:is(#screenshotsModal, #contactModal).is-open .modal-panel {
   transform: none;
   opacity: 1;
 }
@@ -246,11 +246,11 @@ img.crop-scrollbar {
   height: min(70vh, 56vw);
 }
 @media (max-width: 639px) {
-  :is(#proyecto2Modal, #contactModal) {
+  :is(#screenshotsModal, #contactModal) {
     align-items: flex-end;
     padding: 0;
   }
-  :is(#proyecto2Modal, #contactModal) .modal-panel {
+  :is(#screenshotsModal, #contactModal) .modal-panel {
     max-width: none;
     border-radius: 1rem 1rem 0 0;
     border-bottom: 0;
@@ -279,8 +279,8 @@ img.crop-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(#proyecto2Modal, #contactModal),
-  :is(#proyecto2Modal, #contactModal) .modal-panel,
+  :is(#screenshotsModal, #contactModal),
+  :is(#screenshotsModal, #contactModal) .modal-panel,
   #modalCarouselTrack,
   #modalCarouselTrack img,
   .modal-dot {
@@ -357,6 +357,79 @@ img.crop-scrollbar {
 
 @media (prefers-reduced-motion: reduce) {
   #projectsGrid.is-changing > article {
+    animation: none;
+  }
+}
+
+/* Nombre del hero: un brillo recorre el texto. En el tema claro el brillo es zinc,
+   porque uno blanco borraría las letras. */
+@property --shine {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 122%;
+}
+
+.name-shine {
+  --base: #18181b;
+  --glint: #a1a1aa;
+  --half: color-mix(in srgb, var(--base), var(--glint));
+  display: inline-block;
+  background-image: linear-gradient(
+    120deg,
+    var(--base) calc(var(--shine) - 20%),
+    var(--half) calc(var(--shine) - 12%),
+    var(--glint) calc(var(--shine) - 4%),
+    var(--glint) calc(var(--shine) + 4%),
+    var(--half) calc(var(--shine) + 12%),
+    var(--base) calc(var(--shine) + 20%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shine 2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+html.dark .name-shine {
+  --base: #b5b5b5;
+  --glint: #ffffff;
+}
+
+@keyframes name-shine {
+  to {
+    --shine: -22%;
+  }
+}
+
+/* Cursor de la máquina de escribir: el margen negativo evita que ocupe sitio */
+.type-cursor {
+  display: inline-block;
+  width: 0.56em;
+  height: max(2px, 0.075em);
+  margin: 0 -0.62em 0 0.06em;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.type-cursor.is-resting {
+  animation: cursor-blink 1s ease-in-out infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  35%,
+  100% {
+    opacity: 1;
+  }
+  58%,
+  78% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-shine,
+  .type-cursor.is-resting {
     animation: none;
   }
 }

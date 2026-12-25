@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../i18n.jsx";
 import { EMAIL } from "../data/links.js";
-import NameShine from "./NameShine.jsx";
-import TextType from "./TextType.jsx";
+import Typewriter from "./Typewriter.jsx";
 
 function Portrait({ className, imgClassName }) {
   return (
@@ -61,28 +60,10 @@ export default function Hero({ onOpenForm }) {
             />
             <div className="min-w-0 space-y-0.5 sm:space-y-2">
               <h1 className="text-3xl min-[400px]:text-4xl sm:text-6xl font-bold tracking-tight text-main leading-tight">
-                <NameShine text="Jhon Cordova" />
+                <span className="name-shine">Jhon Cordova</span>
               </h1>
               <h2 className="text-sm sm:text-xl text-muted font-normal tracking-tight min-h-[1.75rem] sm:min-h-[2rem]">
-                <TextType
-                  // La key reinicia la escritura al cambiar de idioma o de ancho.
-                  key={words.join()}
-                  as="span"
-                  text={words}
-                  typingSpeed={75}
-                  pauseDuration={1500}
-                  deletingSpeed={50}
-                  deleteMode="backspace"
-                  typeEffect="none"
-                  mistakes={0}
-                  cursorStyle="underscore"
-                  cursorGlide
-                  showCursor
-                  cursorColor="currentColor"
-                  cursorBlinkDuration={0.5}
-                  cursorCharacter="_"
-                  prefix=""
-                />
+                <Typewriter key={words.join()} words={words} />
               </h2>
             </div>
           </div>

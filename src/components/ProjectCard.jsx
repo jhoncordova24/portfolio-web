@@ -4,18 +4,18 @@ import { Icon } from "./Icon.jsx";
 
 export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
   const { t } = useI18n();
-  const { key, status, url, linkLabel, linkIcon, screenshots, image, alt, cropScrollbar, tech } = project;
+  const { key, status, url, linkIcon, screenshots, image, cropScrollbar, tech } = project;
 
   // Con capturas la imagen abre el modal; sin ellas, la tarjeta es un enlace a la url.
   const gallery = screenshots && {
     Tag: "button",
     icon: "eye",
-    props: { type: "button", "aria-label": "Ver capturas", onClick: (e) => onOpenScreenshots(project, e) },
+    props: { type: "button", "aria-label": t("a11y", "view-screenshots"), onClick: (e) => onOpenScreenshots(project, e) },
   };
   const link = url && {
     Tag: ExternalLink,
     icon: linkIcon,
-    props: { href: url, "aria-label": linkLabel },
+    props: { href: url, "aria-label": t("projects", `${key}-link`) },
   };
   const actions = [gallery, link].filter(Boolean);
   const [main] = actions;
@@ -28,7 +28,7 @@ export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
       >
         <img
           src={`/assets/img/projects/${image}`}
-          alt={alt}
+          alt={t("projects", `${key}-alt`)}
           loading="lazy"
           decoding="async"
           className={`${cropScrollbar ? "crop-scrollbar " : ""}w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
@@ -45,7 +45,7 @@ export default function ProjectCard({ project, hidden, onOpenScreenshots }) {
           <p className="text-xs text-muted leading-relaxed font-light line-clamp-2">
             {t("projects", `${key}-desc`)}
           </p>
-          <ul className="flex flex-wrap gap-1.5 pt-1.5" aria-label="Tecnologías">
+          <ul className="flex flex-wrap gap-1.5 pt-1.5" aria-label={t("a11y", "technologies")}>
             {tech.map(({ name, icon }) => (
               <li
                 key={icon}

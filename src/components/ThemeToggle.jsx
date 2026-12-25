@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useI18n } from "../i18n.jsx";
 import { ROUND, StrokeIcon } from "./Icon.jsx";
 
 const Sun = () => (
@@ -17,6 +18,7 @@ const Sun = () => (
 const Moon = () => <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />;
 
 export default function ThemeToggle() {
+  const { t } = useI18n();
   // La clase inicial la fija el script inline del <head> para evitar parpadeo;
   // hasta leerla (null) no se dibuja ningún ícono.
   const [isDark, setIsDark] = useState(null);
@@ -38,7 +40,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       className="p-1.5 text-muted hover:text-main transition-colors"
-      aria-label="Alternar tema"
+      aria-label={t("a11y", "theme-toggle")}
     >
       <StrokeIcon {...ROUND}>{isDark !== null && (isDark ? <Sun /> : <Moon />)}</StrokeIcon>
     </button>

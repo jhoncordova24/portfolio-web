@@ -5,12 +5,7 @@
         "skills": "Habilidades",
         "contact": "Contacto"
     },
-    "mode": {
-        "light": "Claro",
-        "dark": "Oscuro"
-    },
     "hero": {
-        "hero-first": "Hola, soy",
         "hero-second": "Ingeniero de Sistemas e Informática",
         "hero-second-mobile": "Ingeniero de Sistemas",
         "hero-variants": ["Desarrollador de Software", "Desarrollador Web", "Full Stack Developer"],
@@ -46,16 +41,31 @@
         "maxidescuento-desc": "Tienda online con carrito, pedidos por WhatsApp y panel de administración.",
         "vri-title": "Vicerrectorado de Investigación",
         "vri-desc": "Portal oficial de investigación de la Universidad Nacional de Piura.",
-        "project2-title": "Sistema de Gestión Administrativa",
-        "project2-desc": "Gestión de documentos, agenda, trabajos, presupuestos y gastos.",
+        "gestion-title": "Sistema de Gestión Administrativa",
+        "gestion-desc": "Gestión de documentos, agenda, trabajos, presupuestos y gastos.",
         "bunker-title": "El Bunker",
         "bunker-desc": "Licorería online con catálogo y pedidos por WhatsApp.",
-        "project4-title": "Colegio Isaac Newton",
-        "project4-desc": "Plataforma escolar con panel para administrar contenidos.",
-        "project5-title": "FX Rate · Conversor de Divisas",
-        "project5-desc": "Conversor de divisas con tasas en tiempo real.",
-        "project6-title": "Portal de Ing. de Sistemas",
-        "project6-desc": "Recursos académicos para docentes y estudiantes."
+        "colegio-title": "Colegio Isaac Newton",
+        "colegio-desc": "Plataforma escolar con panel para administrar contenidos.",
+        "conversor-title": "FX Rate · Conversor de Divisas",
+        "conversor-desc": "Conversor de divisas con tasas en tiempo real.",
+        "portal-title": "Portal de Ing. de Sistemas",
+        "portal-desc": "Recursos académicos para docentes y estudiantes.",
+        "apsis-link": "Visitar APSIS",
+        "apsis-alt": "APSIS - Desarrollo de software",
+        "maxidescuento-link": "Visitar MaxiDescuento",
+        "maxidescuento-alt": "MaxiDescuento - Tienda online con panel de administración",
+        "vri-link": "Visitar Portal VRI",
+        "vri-alt": "Portal VRI - UNP",
+        "gestion-alt": "Sistema de Gestión Administrativa",
+        "conversor-link": "Demo en vivo",
+        "conversor-alt": "FX Rate - Conversor de divisas",
+        "bunker-link": "Demo en vivo",
+        "bunker-alt": "El Bunker - Licorería",
+        "colegio-link": "Repositorio GitHub",
+        "colegio-alt": "Colegio Isaac Newton",
+        "portal-link": "Repositorio GitHub",
+        "portal-alt": "Portal de Ingeniería de Sistemas"
     },
     "skills": {
         "skills-title": "Habilidades Técnicas",
@@ -85,7 +95,19 @@
     "footer": {
         "footer-copy": "Desarrollado por Jhon Cordova © 2026"
     },
-    "modals": {
-        "modal-proyecto4": "Gestor de Libros y Revistas"
+    "a11y": {
+        "lang-es": "Español",
+        "lang-en": "Inglés",
+        "menu-open": "Abrir menú",
+        "theme-toggle": "Alternar tema",
+        "close": "Cerrar",
+        "technologies": "Tecnologías",
+        "pagination": "Paginación de proyectos",
+        "view-screenshots": "Ver capturas",
+        "screenshots": "Capturas del proyecto",
+        "carousel": "carrusel",
+        "screenshot": "Pantallazo",
+        "screenshot-prev": "Captura anterior",
+        "screenshot-next": "Captura siguiente"
     }
 }

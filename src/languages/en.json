@@ -5,12 +5,7 @@
         "skills": "Skills",
         "contact": "Contact"
     },
-    "mode": {
-        "light": "Light",
-        "dark": "Dark"
-    },
     "hero": {
-        "hero-first": "Hi, I am",
         "hero-second": "Systems and Informatics Engineer",
         "hero-second-mobile": "Systems Engineer",
         "hero-variants": ["Software Developer", "Web Developer", "Full Stack Developer"],
@@ -46,16 +41,31 @@
         "maxidescuento-desc": "Online store with cart, WhatsApp orders and an admin panel.",
         "vri-title": "Vice-Rectorate of Research",
         "vri-desc": "Official research portal of the National University of Piura.",
-        "project2-title": "Administrative Management System",
-        "project2-desc": "Manages documents, agenda, assignments, budgets and expenses.",
+        "gestion-title": "Administrative Management System",
+        "gestion-desc": "Manages documents, agenda, assignments, budgets and expenses.",
         "bunker-title": "El Bunker",
         "bunker-desc": "Online liquor store with a catalog and WhatsApp ordering.",
-        "project4-title": "Isaac Newton School",
-        "project4-desc": "School platform with an admin panel for managing content.",
-        "project5-title": "FX Rate · Currency Converter",
-        "project5-desc": "Currency converter with real-time rates.",
-        "project6-title": "Systems Eng. Portal",
-        "project6-desc": "Academic resources for professors and students."
+        "colegio-title": "Isaac Newton School",
+        "colegio-desc": "School platform with an admin panel for managing content.",
+        "conversor-title": "FX Rate · Currency Converter",
+        "conversor-desc": "Currency converter with real-time rates.",
+        "portal-title": "Systems Eng. Portal",
+        "portal-desc": "Academic resources for professors and students.",
+        "apsis-link": "Visit APSIS",
+        "apsis-alt": "APSIS - Software development",
+        "maxidescuento-link": "Visit MaxiDescuento",
+        "maxidescuento-alt": "MaxiDescuento - Online store with admin panel",
+        "vri-link": "Visit VRI portal",
+        "vri-alt": "VRI portal - UNP",
+        "gestion-alt": "Administrative Management System",
+        "conversor-link": "Live demo",
+        "conversor-alt": "FX Rate - Currency converter",
+        "bunker-link": "Live demo",
+        "bunker-alt": "El Bunker - Liquor store",
+        "colegio-link": "GitHub repository",
+        "colegio-alt": "Isaac Newton School",
+        "portal-link": "GitHub repository",
+        "portal-alt": "Systems Engineering portal"
     },
     "skills": {
         "skills-title": "Technical Skills",
@@ -85,7 +95,19 @@
     "footer": {
         "footer-copy": "Developed by Jhon Cordova © 2026"
     },
-    "modals": {
-        "modal-proyecto4": "Book and Magazine Manager"
+    "a11y": {
+        "lang-es": "Spanish",
+        "lang-en": "English",
+        "menu-open": "Open menu",
+        "theme-toggle": "Toggle theme",
+        "close": "Close",
+        "technologies": "Technologies",
+        "pagination": "Project pagination",
+        "view-screenshots": "View screenshots",
+        "screenshots": "Project screenshots",
+        "carousel": "carousel",
+        "screenshot": "Screenshot",
+        "screenshot-prev": "Previous screenshot",
+        "screenshot-next": "Next screenshot"
     }
 }

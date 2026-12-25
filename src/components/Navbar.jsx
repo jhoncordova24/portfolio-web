@@ -32,14 +32,14 @@ function NavLinks({ onClick }) {
   ));
 }
 
-function LanguageButton({ code, flag, label }) {
-  const { lang, changeLang } = useI18n();
+function LanguageButton({ code, flag }) {
+  const { t, lang, changeLang } = useI18n();
   return (
     <button
       type="button"
       className="p-1 hover:text-main transition-colors"
       data-language={code}
-      aria-label={label}
+      aria-label={t("a11y", `lang-${code}`)}
       aria-pressed={lang === code}
       onClick={() => changeLang(code)}
     >
@@ -55,6 +55,7 @@ function LanguageButton({ code, flag, label }) {
 }
 
 export default function Navbar() {
+  const { t } = useI18n();
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -95,9 +96,9 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 text-xs text-muted pr-1">
-            <LanguageButton code="es" flag="es" label="Español" />
+            <LanguageButton code="es" flag="es" />
             <span className="text-subtle">/</span>
-            <LanguageButton code="en" flag="gb" label="Inglés" />
+            <LanguageButton code="en" flag="gb" />
           </div>
 
           <ThemeToggle />
@@ -106,7 +107,7 @@ export default function Navbar() {
             ref={menuBtnRef}
             type="button"
             className="p-1.5 text-muted hover:text-main transition-colors md:hidden"
-            aria-label="Abrir menú"
+            aria-label={t("a11y", "menu-open")}
             aria-controls="mobile-menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
